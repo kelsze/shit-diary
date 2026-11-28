@@ -9,9 +9,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="屎記">
 <meta name="application-name" content="屎記">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <title>屎記 Shit Diary</title>
 <style>
   :root{
@@ -109,7 +110,15 @@
   svg text{font-size:10px;fill:#7a6c5e}
 
   /* 相簿 */
-  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;max-height:196px;overflow:auto;overscroll-behavior:contain}
+  .galWrap{max-height:260px;overflow:auto;overscroll-behavior:contain;margin-right:-4px;padding-right:4px}
+  .galWrap details{margin-bottom:6px}
+  .galWrap summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;padding:4px 6px;background:var(--soft);border-radius:6px;position:sticky;top:0;z-index:1}
+  .galWrap summary::-webkit-details-marker{display:none}
+  .galWrap summary::before{content:"▸";color:var(--mute);margin-right:6px;transition:transform .15s}
+  .galWrap details[open] summary::before{transform:rotate(90deg)}
+  .galWrap summary span{margin-right:auto}
+  .galWrap summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:11px}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin-top:4px}
   .gal figure{margin:0;position:relative;cursor:zoom-in}
   .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
   .gal figcaption{position:absolute;left:0;right:0;bottom:0;background:#0009;color:#fff;font-size:9px;padding:1px 3px;border-radius:0 0 6px 6px}
@@ -170,7 +179,7 @@
 <body>
 <div class="app">
   <header>
-    <div><h1>屎記</h1><div class="sub" id="todayLbl"></div></div>
+    <div style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="34" height="34" style="border-radius:9px;display:block"><div><h1>屎記</h1><div class="sub" id="todayLbl"></div></div></div>
     <div class="hR"><button id="installBtn" class="ghost" hidden>安裝到主畫面</button><span class="pill" id="pill"></span></div>
   </header>
 
@@ -248,7 +257,7 @@
 
     <section class="panel c4">
       <div class="ph"><h2>相簿</h2><span class="meta" id="galCount"></span></div>
-      <div class="gal" id="gallery"></div>
+      <div class="galWrap" id="gallery"></div>
     </section>
 
     <section class="panel c8">
@@ -585,9 +594,17 @@ $('search').oninput=renderList;
 const photoList=()=>data.filter(hasPhoto).sort(byDesc);
 function renderGallery(){
   const p=photoList();
-  $('galCount').textContent=`${p.length} 張`;
-  $('gallery').innerHTML=p.length?p.map(e=>`<figure data-act="photo" data-id="${e.id}"><img src="${e.photo}" loading="lazy" alt="${esc(e.date)} 相片"><figcaption>${e.date.slice(5).replace('-','/')}${typeNum(e)?' · '+typeNum(e):''}</figcaption></figure>`).join('')
-    :'<div class="no" style="grid-column:1/-1">未有相片</div>';
+  $('galCount').textContent=`共 ${p.length} 張`;
+  if(!p.length){$('gallery').innerHTML='<div class="no">未有相片</div>';return}
+  const open=new Set([...document.querySelectorAll('#gallery details[open]')].map(d=>d.dataset.m));
+  const first=!document.querySelector('#gallery details');
+  const groups=[];
+  p.forEach(e=>{const m=e.date.slice(0,7);let g=groups[groups.length-1];if(!g||g.m!==m)groups.push(g={m,items:[]});g.items.push(e)});
+  $('gallery').innerHTML=groups.map((g,i)=>{
+    const isOpen=first?i<2:open.has(g.m)||i===0;
+    return `<details data-m="${g.m}"${isOpen?' open':''}><summary><span>${+g.m.slice(0,4)} 年 ${+g.m.slice(5)} 月</span><em>${g.items.length} 張</em></summary>
+      <div class="gal">${g.items.map(e=>`<figure data-act="photo" data-id="${e.id}"><img src="${e.photo}" loading="lazy" alt="${esc(e.date)} 相片"><figcaption>${+e.date.slice(8)} 日${typeNum(e)?' · '+typeNum(e):''}</figcaption></figure>`).join('')}</div></details>`;
+  }).join('');
 }
 let lbList=[],lbIdx=0;
 function openPhoto(id){lbList=photoList();lbIdx=lbList.findIndex(e=>e.id===id);if(lbIdx<0)return;$('lb').classList.add('show');showLb()}

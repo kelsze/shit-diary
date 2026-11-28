@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-label="屎記">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="22%" r="95%">
+      <stop offset="0" stop-color="#a86b34"/>
+      <stop offset="1" stop-color="#6e4220"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g id="mark">
+    <ellipse cx="256" cy="430" rx="150" ry="16" fill="#4e2e15" opacity=".35"/>
+    <path d="M246 170c-8-34 14-58 50-70-6 22 2 40-12 66z" fill="#fbf3e8"/>
+    <rect x="182" y="160" width="148" height="92" rx="46" fill="#fbf3e8"/>
+    <rect x="142" y="234" width="228" height="100" rx="50" fill="#f3e2cb"/>
+    <rect x="102" y="316" width="308" height="108" rx="54" fill="#e9d2b2"/>
+    <circle cx="222" cy="282" r="13" fill="#4e2e15"/>
+    <circle cx="290" cy="282" r="13" fill="#4e2e15"/>
+    <circle cx="226" cy="277" r="4" fill="#fff"/>
+    <circle cx="294" cy="277" r="4" fill="#fff"/>
+    <path d="M234 304q22 20 44 0" fill="none" stroke="#4e2e15" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="196" cy="304" r="11" fill="#e79a7a" opacity=".7"/>
+    <circle cx="316" cy="304" r="11" fill="#e79a7a" opacity=".7"/>
+    <path d="M372 132l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#f7c873"/>
+  </g>
+</svg>
