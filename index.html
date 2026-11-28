@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屎記 Shit Diary</title>
+<style>
+  :root{
+    --bg:#f3eee8;--panel:#fff;--line:#e8e0d6;--ink:#2f241a;--mute:#86786a;
+    --brand:#8b5a2b;--brand2:#c98a4b;--soft:#f6f0e9;--ok:#2e8b57;--warn:#c0392b;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  body{font:13px/1.4 system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);margin:0;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+  .app{max-width:1280px;margin:auto;padding:12px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  header h1{font-size:18px;margin:0;letter-spacing:.5px}
+  header .sub{color:var(--mute);font-size:12px}
+  .pill{padding:4px 10px;border-radius:999px;font-weight:600;font-size:12px;background:#e7f3ec;color:var(--ok);white-space:nowrap}
+  .pill.bad{background:#fbe9e7;color:var(--warn)}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}
+  .kpi .l{font-size:11px;color:var(--mute)}
+  .kpi .v{font-size:20px;font-weight:700;line-height:1.2}
+  .kpi .v small{font-size:12px;font-weight:500;color:var(--mute);margin-left:2px}
+  .kpi .s{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi.bad .v{color:var(--warn)}
+
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;min-width:0}
+  .c4{grid-column:span 4}.c5{grid-column:span 5}.c3{grid-column:span 3}.c8{grid-column:span 8}.c7{grid-column:span 7}
+  .ph{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;min-height:24px}
+  .ph h2{font-size:13px;margin:0;font-weight:700}
+  .ph .meta{color:var(--mute);font-size:11px}
+
+  label{display:block;font-size:11px;color:var(--mute);margin:6px 0 2px}
+  input,select,textarea,button{font:inherit;padding:5px 8px;border-radius:7px;border:1px solid #d8cfc4;width:100%;background:#fff;color:inherit}
+  input[type=file]{padding:4px;font-size:12px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  button{background:var(--brand);color:#fff;border:0;cursor:pointer;font-weight:600}
+  button:hover{filter:brightness(1.08)}
+  button.g{background:#5b524a}
+  button.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+  button.x{width:auto;padding:3px 8px;font-size:12px}
+  button.del{background:#b33}
+  .btns{display:flex;gap:6px;margin-top:8px}
+  .btns button{flex:1}
+  #formPanel.editing{outline:2px solid var(--brand2)}
+  [hidden]{display:none!important}
+  #curPhoto{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  #curPhoto img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+  #curPhoto label{display:flex;align-items:center;gap:4px;margin:0;color:var(--ink)}
+  #curPhoto input{width:auto}
+  .hint{font-size:11px;color:var(--mute);margin-top:6px}
+  .no{color:var(--mute)}
+  .ph select{width:auto;padding:2px 6px;font-size:12px}
+
+  /* 月曆 */
+  .calNav{display:flex;align-items:center;gap:4px}
+  .calNav b{min-width:84px;text-align:center;font-size:12px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .cal .h{text-align:center;font-size:10px;color:var(--mute)}
+  .cal .d{height:34px;border-radius:6px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;cursor:pointer;position:relative;border:1.5px solid transparent;user-select:none;line-height:1.1}
+  .cal .d .c{font-size:9px}
+  .cal .d.p1{background:#e2c2a2}
+  .cal .d.p2{background:#a8713f;color:#fff}
+  .cal .d.none{background:#e6e6e6;color:#888}
+  .cal .d.today{border-color:var(--ink)}
+  .cal .d.sel{box-shadow:0 0 0 2px var(--brand2)}
+  .cal .d.future{opacity:.4}
+  .cal .d.empty{background:transparent;cursor:default}
+  .cal .d .dot{position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--ok)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--mute);margin-top:6px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+  #dayDetail{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+  .mini{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line)}
+  .mini:last-child{border-bottom:0}
+  .mini .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini img{width:28px;height:28px;object-fit:cover;border-radius:4px;cursor:zoom-in}
+
+  /* 形態 */
+  .trow{display:grid;grid-template-columns:92px 1fr 64px;align-items:center;gap:6px;margin:4px 0;font-size:12px}
+  .tb{background:var(--soft);border-radius:4px;height:10px;overflow:hidden}
+  .tb div{height:100%;border-radius:4px}
+  .tn{text-align:right;color:var(--mute);font-size:11px;white-space:nowrap}
+  .split{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:var(--soft)}
+  .splitL{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px;gap:4px}
+
+  svg text{font-size:10px;fill:#7a6c5e}
+
+  /* 相簿 */
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;max-height:196px;overflow:auto;overscroll-behavior:contain}
+  .gal figure{margin:0;position:relative;cursor:zoom-in}
+  .gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;background:#0009;color:#fff;font-size:9px;padding:1px 3px;border-radius:0 0 6px 6px}
+
+  /* 紀錄表 */
+  .tableWrap{max-height:320px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:5px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{position:sticky;top:0;background:var(--soft);font-weight:600;color:var(--mute);font-size:11px;z-index:1}
+  td.note{white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+  td img{width:28px;height:28px;object-fit:cover;border-radius:4px;cursor:zoom-in;display:block}
+  td.act{text-align:right}
+  td.act button{margin-left:4px}
+  tr.off td{color:var(--mute)}
+  .tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;color:#fff}
+  .search{width:150px;padding:3px 8px;font-size:12px}
+
+  /* 對話框 / 提示 */
+  #lb{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:16px}
+  #lb.show{display:flex}
+  #lb img{max-width:100%;max-height:72vh;border-radius:8px}
+  #lb .cap{color:#fff;margin:10px 0;text-align:center;max-width:600px}
+  #lb .nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  #lb .nav button{width:auto;background:#555}
+  #dlg{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  #dlg.show{display:flex}
+  #dlg .box{background:#fff;border-radius:12px;padding:16px;max-width:340px;width:100%}
+  #dlg p{margin:0 0 12px;font-size:14px}
+  #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2f241a;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:101}
+  #toast.show{opacity:1}
+
+  @media (max-width:1000px){
+    .c4,.c5,.c3{grid-column:span 6}.c8,.c7{grid-column:span 12}
+  }
+  @media (max-width:680px){
+    .app{padding:8px}
+    .kpis{grid-template-columns:repeat(3,1fr);gap:6px}
+    .kpi:nth-child(n+4){grid-column:span 1}
+    .kpi .v{font-size:17px}
+    .grid>*{grid-column:span 12!important}
+    .hideS{display:none}
+    .search{width:110px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><h1>屎記</h1><div class="sub" id="todayLbl"></div></div>
+    <span class="pill" id="pill"></span>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <section class="panel c4" id="formPanel">
+      <div class="ph"><h2 id="formTitle">新增紀錄</h2><button class="x ghost" id="cancelEdit" hidden>取消修改</button></div>
+      <div class="f2">
+        <div><label for="date">日期</label><input type="date" id="date"></div>
+        <div><label for="did">有冇屙</label><select id="did"><option value="1">有屙</option><option value="0">冇屙</option></select></div>
+      </div>
+      <label for="type">形態 (Bristol)</label>
+      <select id="type"></select>
+      <label for="note">備註</label>
+      <input id="note" placeholder="食咗乜、肚痛、咖啡…">
+      <label for="photo" id="photoLabel">相片</label>
+      <div id="curPhoto" hidden>
+        <img id="curImg" alt="現有相片">
+        <label><input type="checkbox" id="rmPhoto"> 刪除呢張相</label>
+      </div>
+      <input type="file" id="photo" accept="image/*">
+      <div class="btns"><button id="save">儲存</button></div>
+    </section>
+
+    <section class="panel c4">
+      <div class="ph">
+        <h2>月曆</h2>
+        <div class="calNav">
+          <button class="x ghost" id="calPrev" aria-label="上個月">‹</button>
+          <b id="calTitle"></b>
+          <button class="x ghost" id="calNext" aria-label="下個月">›</button>
+          <button class="x ghost" id="calToday">今月</button>
+        </div>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend">
+        <span><i style="background:#e2c2a2"></i>1 次</span>
+        <span><i style="background:#a8713f"></i>2 次+</span>
+        <span><i style="background:#e6e6e6"></i>冇屙</span>
+        <span><i style="background:var(--ok);border-radius:50%"></i>有相</span>
+        <span id="calSum" style="margin-left:auto"></span>
+      </div>
+      <div id="dayDetail" hidden></div>
+    </section>
+
+    <section class="panel c4">
+      <div class="ph">
+        <h2>形態統計</h2>
+        <select id="typeRange" aria-label="統計範圍">
+          <option value="30">近 30 日</option>
+          <option value="90">近 90 日</option>
+          <option value="all">全部</option>
+        </select>
+      </div>
+      <div id="typeStats"></div>
+      <div id="typeSplit"></div>
+    </section>
+
+    <section class="panel c8">
+      <div class="ph">
+        <h2>每星期頻率</h2>
+        <span class="meta" id="chartInfo"></span>
+        <select id="chartMode" aria-label="圖表模式">
+          <option value="times">次數</option>
+          <option value="days">日數</option>
+        </select>
+      </div>
+      <div id="chart"></div>
+    </section>
+
+    <section class="panel c4">
+      <div class="ph"><h2>相簿</h2><span class="meta" id="galCount"></span></div>
+      <div class="gal" id="gallery"></div>
+    </section>
+
+    <section class="panel c8">
+      <div class="ph">
+        <h2>全部紀錄</h2>
+        <input class="search" id="search" placeholder="搜尋日期 / 備註" aria-label="搜尋">
+      </div>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>日期</th><th>狀態</th><th>形態</th><th class="hideS">備註</th><th>相</th><th></th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel c4">
+      <div class="ph"><h2>備份</h2><span class="meta" id="storage"></span></div>
+      <div class="btns" style="margin-top:0">
+        <button class="g" id="export">匯出</button>
+        <button class="ghost" id="importMerge">匯入 (合併)</button>
+        <button class="ghost" id="importReplace">匯入 (取代)</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <div class="hint">資料只存喺呢個瀏覽器。合併：加入未有嘅紀錄；取代：全部改用備份。記得定期匯出。</div>
+    </section>
+  </div>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="相片">
+  <img id="lbImg" alt="相片">
+  <div class="cap" id="lbCap"></div>
+  <div class="nav">
+    <button id="lbPrev">‹ 上一張</button>
+    <button id="lbEdit">修改紀錄</button>
+    <button id="lbClose">關閉</button>
+    <button id="lbNext">下一張 ›</button>
+  </div>
+</div>
+<div id="dlg" role="dialog" aria-modal="true"><div class="box"><p id="dlgMsg"></p><div class="btns"><button class="ghost" id="dlgNo">取消</button><button id="dlgYes">確定</button></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const KEY='shitDiary';
+let data=[];
+try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[]}catch{data=[]}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const toDate=s=>new Date(s+'T00:00:00Z');
+const fmt=d=>d.toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=toDate(s);d.setUTCDate(d.getUTCDate()+n);return fmt(d)};
+const dayDiff=(a,b)=>Math.round((toDate(a)-toDate(b))/864e5);
+const weekStart=s=>{const d=toDate(s);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return fmt(d)};
+const byDesc=(a,b)=>b.date.localeCompare(a.date)||b.id-a.id;
+const hasPhoto=e=>e.photo&&String(e.photo).startsWith('data:image/');
+const WD=['日','一','二','三','四','五','六'];
+
+const TYPES=['1 硬粒粒','2 香腸狀有粒','3 香腸有裂紋','4 順滑香腸 (理想)','5 軟塊','6 糊狀','7 水狀'];
+const SHORT=['未填','硬粒','有粒','裂紋','順滑','軟塊','糊狀','水狀'];
+const TYPE_COL=['#a39a90','#7a3f12','#b5651d','#5aa86a','#2e8b57','#d4a72c','#d9822b','#c0392b'];
+const typeNum=e=>{const n=parseInt(e.type);return n>=1&&n<=7?n:0};
+$('type').innerHTML='<option value="">-</option>'+TYPES.map(t=>`<option>${t}</option>`).join('');
+
+/* 提示 / 確認 (唔用瀏覽器原生 alert,手機同預覽都穩陣啲) */
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function ask(msg){
+  return new Promise(res=>{
+    $('dlgMsg').textContent=msg;$('dlg').classList.add('show');
+    const done=v=>{$('dlg').classList.remove('show');$('dlgYes').onclick=$('dlgNo').onclick=null;res(v)};
+    $('dlgYes').onclick=()=>done(true);$('dlgNo').onclick=()=>done(false);
+  });
+}
+
+let editingId=null,selectedDay=null;
+const t0=today();
+let cal={y:+t0.slice(0,4),m:+t0.slice(5,7)-1};
+$('date').value=t0;
+
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(data));return true}
+  catch(e){toast('儲存空間已滿,請匯出備份並刪除部分相片');return false}
+}
+
+function compress(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onerror=rej;
+    r.onload=e=>{
+      const img=new Image();
+      img.onerror=rej;
+      img.onload=()=>{
+        const max=800,s=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement('canvas');
+        c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        res(c.toDataURL('image/jpeg',0.7));
+      };
+      img.src=e.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+/* ---------- 新增 / 修改 ---------- */
+function resetForm(){
+  editingId=null;
+  $('formTitle').textContent='新增紀錄';
+  $('formPanel').classList.remove('editing');
+  $('cancelEdit').hidden=true;$('curPhoto').hidden=true;$('rmPhoto').checked=false;
+  $('photoLabel').textContent='相片';$('save').textContent='儲存';
+  $('did').value='1';$('type').value='';$('note').value='';$('photo').value='';
+  $('date').value=selectedDay||today();
+}
+function startEdit(id){
+  const e=data.find(x=>x.id===id);
+  if(!e)return;
+  editingId=id;
+  $('formTitle').textContent=`修改紀錄 · ${e.date}`;
+  $('formPanel').classList.add('editing');
+  $('cancelEdit').hidden=false;$('save').textContent='儲存修改';
+  $('date').value=e.date;$('did').value=e.did?'1':'0';
+  $('type').value=typeNum(e)?TYPES[typeNum(e)-1]:'';
+  $('note').value=e.note||'';$('photo').value='';$('rmPhoto').checked=false;
+  if(hasPhoto(e)){$('curImg').src=e.photo;$('curPhoto').hidden=false;$('photoLabel').textContent='相片 (揀新相會取代)'}
+  else{$('curPhoto').hidden=true;$('photoLabel').textContent='相片'}
+  $('formPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('cancelEdit').onclick=resetForm;
+
+$('save').onclick=async()=>{
+  const date=$('date').value;
+  if(!date)return toast('請揀日期');
+  const f=$('photo').files[0];
+  let newPhoto=null;
+  if(f){try{newPhoto=await compress(f)}catch{return toast('相片讀取失敗')}}
+  const fields={date,did:$('did').value==='1',type:$('type').value,note:$('note').value.trim()};
+  if(editingId!==null){
+    const e=data.find(x=>x.id===editingId);
+    if(!e){resetForm();return render()}
+    const old={...e};
+    Object.assign(e,fields);
+    if(newPhoto)e.photo=newPhoto;else if($('rmPhoto').checked)e.photo='';
+    if(!persist()){Object.assign(e,old);return}
+    toast('已更新紀錄');
+  }else{
+    let id=Date.now();
+    while(data.some(x=>x.id===id))id++;
+    data.push({id,...fields,photo:newPhoto||''});
+    if(!persist()){data.pop();return}
+    toast('已儲存');
+  }
+  resetForm();render();
+};
+
+async function del(id){
+  if(!await ask('確定刪除呢條紀錄?'))return;
+  data=data.filter(e=>e.id!==id);persist();
+  if(editingId===id)resetForm();
+  render();toast('已刪除');
+}
+
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');
+  if(!el)return;
+  const id=Number(el.dataset.id);
+  if(el.dataset.act==='edit')startEdit(id);
+  else if(el.dataset.act==='del')del(id);
+  else if(el.dataset.act==='photo')openPhoto(id);
+});
+
+const tag=e=>{const n=typeNum(e);return n?`<span class="tag" style="background:${TYPE_COL[n]}">${n} ${SHORT[n]}</span>`:'<span class="no">-</span>'};
+
+/* ---------- KPI ---------- */
+function renderKpis(){
+  const t=today();
+  const past=[...new Set(data.filter(e=>e.did&&e.date<=t).map(e=>e.date))].sort();
+  const last=past[past.length-1];
+  const gap=last?dayDiff(t,last):null;
+  const gaps=[];for(let i=1;i<past.length;i++)gaps.push(dayDiff(past[i],past[i-1]));
+  const avg=gaps.length?(gaps.reduce((a,b)=>a+b,0)/gaps.length).toFixed(1):'-';
+  const d30=past.filter(x=>dayDiff(t,x)<30).length;
+  const ws=weekStart(t);
+  const wk=data.filter(e=>e.did&&e.date>=ws&&e.date<=t).length;
+  const r30=data.filter(e=>e.did&&typeNum(e)&&dayDiff(t,e.date)>=0&&dayDiff(t,e.date)<30);
+  const good=r30.length?Math.round(r30.filter(e=>[3,4].includes(typeNum(e))).length/r30.length*100):null;
+
+  const pill=$('pill');
+  if(gap===null){pill.textContent='未有紀錄';pill.className='pill bad'}
+  else if(gap===0){pill.textContent='今日有屙';pill.className='pill'}
+  else{pill.textContent=`${gap} 日冇屙`;pill.className=gap>=3?'pill bad':'pill'}
+
+  const k=(l,v,u,s,bad)=>`<div class="kpi${bad?' bad':''}"><div class="l">${l}</div><div class="v">${v}${u?`<small>${u}</small>`:''}</div><div class="s">${s}</div></div>`;
+  $('kpis').innerHTML=
+    k('距上次',gap===null?'-':gap,'日',last?`上次 ${last.slice(5)}`:'未有紀錄',gap!==null&&gap>=3)+
+    k('今個星期',wk,'次',`由 ${ws.slice(5)} 起`)+
+    k('近 30 日',d30,'日',`有屙日數`)+
+    k('平均間隔',avg,avg==='-'?'':'日','有屙日之間')+
+    k('正常形態',good===null?'-':good,good===null?'':'%','近 30 日 3-4 型');
+  $('todayLbl').textContent=`${t} 星期${WD[toDate(t).getUTCDay()]}`;
+}
+
+/* ---------- 月曆 ---------- */
+function renderCal(){
+  const {y,m}=cal;
+  $('calTitle').textContent=`${y} 年 ${m+1} 月`;
+  const lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+  const dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  const byDay={};
+  data.forEach(e=>{const o=byDay[e.date]||(byDay[e.date]={p:0,n:0,ph:false});if(e.did)o.p++;else o.n++;if(hasPhoto(e))o.ph=true});
+  const t=today();
+  let h=['一','二','三','四','五','六','日'].map(x=>`<div class="h">${x}</div>`).join('');
+  for(let i=0;i<lead;i++)h+='<div class="d empty"></div>';
+  let mDays=0,mTimes=0;
+  for(let d=1;d<=dim;d++){
+    const ds=`${y}-${pad(m+1)}-${pad(d)}`,o=byDay[ds];
+    let cls='d',sub='';
+    if(o&&o.p){cls+=o.p>1?' p2':' p1';sub=o.p>1?`×${o.p}`:'';mDays++;mTimes+=o.p}
+    else if(o&&o.n){cls+=' none';sub='冇'}
+    if(ds===t)cls+=' today';if(ds===selectedDay)cls+=' sel';if(ds>t)cls+=' future';
+    h+=`<div class="${cls}" data-day="${ds}" title="${ds}">${o&&o.ph?'<span class="dot"></span>':''}<span>${d}</span>${sub?`<span class="c">${sub}</span>`:''}</div>`;
+  }
+  $('cal').innerHTML=h;
+  $('calSum').textContent=`本月 ${mDays} 日 · ${mTimes} 次`;
+  const dd=$('dayDetail');
+  if(selectedDay){
+    const list=data.filter(e=>e.date===selectedDay).sort(byDesc);
+    dd.hidden=false;
+    dd.innerHTML=`<div class="ph" style="margin-bottom:2px"><h2>${selectedDay}</h2><button class="x ghost" id="closeDay">收起</button></div>`+
+      (list.length?list.map(e=>`<div class="mini">
+        ${hasPhoto(e)?`<img src="${e.photo}" alt="相片" data-act="photo" data-id="${e.id}">`:''}
+        <span class="t">${e.did?'有屙':'<span class="no">冇屙</span>'} ${tag(e)} ${esc(e.note||'')}</span>
+        <button class="x g" data-act="edit" data-id="${e.id}">修改</button>
+        <button class="x del" data-act="del" data-id="${e.id}">刪除</button></div>`).join('')
+       :'<div class="no">呢日未有紀錄,可以用左邊表格新增</div>');
+    $('closeDay').onclick=()=>{selectedDay=null;if(editingId===null)$('date').value=today();renderCal()};
+  }else dd.hidden=true;
+}
+$('cal').onclick=ev=>{
+  const c=ev.target.closest('[data-day]');if(!c)return;
+  selectedDay=selectedDay===c.dataset.day?null:c.dataset.day;
+  if(editingId===null)$('date').value=selectedDay||today();
+  renderCal();
+};
+const moveMonth=n=>{let m=cal.m+n,y=cal.y;while(m<0){m+=12;y--}while(m>11){m-=12;y++}cal={y,m};renderCal()};
+$('calPrev').onclick=()=>moveMonth(-1);
+$('calNext').onclick=()=>moveMonth(1);
+$('calToday').onclick=()=>{const t=today();cal={y:+t.slice(0,4),m:+t.slice(5,7)-1};renderCal()};
+
+/* ---------- 每星期圖表 ---------- */
+function renderChart(){
+  const WEEKS=12,mode=$('chartMode').value,thisWeek=weekStart(today());
+  const weeks=[];
+  for(let i=WEEKS-1;i>=0;i--)weeks.push({start:addDays(thisWeek,-7*i),times:0,days:new Set()});
+  const idx={};weeks.forEach((w,i)=>idx[w.start]=i);
+  data.filter(e=>e.did).forEach(e=>{const i=idx[weekStart(e.date)];if(i!==undefined){weeks[i].times++;weeks[i].days.add(e.date)}});
+  const vals=weeks.map(w=>mode==='times'?w.times:w.days.size);
+  const maxV=Math.max(7,...vals);
+  const W=760,H=170,pl=24,pb=20,pt=12,pr=4,cw=(W-pl-pr)/WEEKS,ch=H-pt-pb;
+  const done=vals.slice(0,-1);
+  const avgN=done.length?done.reduce((a,b)=>a+b,0)/done.length:0;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="每星期頻率圖表">`;
+  const step=Math.ceil(maxV/4);
+  for(let g=0;g<=maxV;g+=step){const y=pt+ch-(g/maxV)*ch;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#efe8df"/><text x="${pl-5}" y="${y+3}" text-anchor="end">${g}</text>`}
+  weeks.forEach((w,i)=>{
+    const v=vals[i],h=(v/maxV)*ch,x=pl+i*cw+cw*.2,bw=cw*.6,y=pt+ch-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${w.start===thisWeek?'#c98a4b':'#8b5a2b'}"><title>${w.start} 起:${v}</title></rect>`;
+    if(v>0)s+=`<text x="${x+bw/2}" y="${y-3}" text-anchor="middle" style="fill:#2f241a;font-weight:600">${v}</text>`;
+    s+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle">${w.start.slice(5).replace('-','/')}</text>`;
+  });
+  if(avgN){const y=pt+ch-(avgN/maxV)*ch;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#2e8b57" stroke-dasharray="4 3"/>`}
+  s+='</svg>';
+  $('chart').innerHTML=s;
+  $('chartInfo').innerHTML=`<span style="color:var(--ok)">- - -</span> 平均 ${avgN.toFixed(1)} ${mode==='times'?'次':'日'}/星期 · 淺色 = 今個星期`;
+}
+$('chartMode').onchange=renderChart;
+
+/* ---------- 形態統計 ---------- */
+function renderTypes(){
+  const r=$('typeRange').value,t=today();
+  const list=data.filter(e=>{if(!e.did)return false;if(r==='all')return true;const k=dayDiff(t,e.date);return k>=0&&k<+r});
+  const cnt=Array(8).fill(0);list.forEach(e=>cnt[typeNum(e)]++);
+  const total=list.length,typed=total-cnt[0],maxC=Math.max(1,...cnt);
+  $('typeStats').innerHTML=total?[1,2,3,4,5,6,7,0].map(n=>{
+    const c=cnt[n],pct=Math.round(c/total*100);
+    return `<div class="trow"><span>${n?`${n} ${SHORT[n]}`:'未填'}</span><div class="tb"><div style="width:${c/maxC*100}%;background:${TYPE_COL[n]}"></div></div><span class="tn">${c} 次 · ${pct}%</span></div>`;
+  }).join(''):'<div class="no">呢段時間未有屙屎紀錄</div>';
+  if(typed){
+    const hard=cnt[1]+cnt[2],good=cnt[3]+cnt[4],soft=cnt[5]+cnt[6]+cnt[7],p=a=>Math.round(a/typed*100);
+    $('typeSplit').innerHTML=`<div class="split"><div style="width:${p(hard)}%;background:#b5651d"></div><div style="width:${p(good)}%;background:#2e8b57"></div><div style="width:${p(soft)}%;background:#d9822b"></div></div>
+      <div class="splitL"><span>偏硬 ${p(hard)}%</span><span>正常 ${p(good)}%</span><span>偏稀 ${p(soft)}%</span></div>`;
+  }else $('typeSplit').innerHTML='';
+}
+$('typeRange').onchange=renderTypes;
+
+/* ---------- 紀錄表 ---------- */
+function renderList(){
+  const q=$('search').value.trim().toLowerCase();
+  const rows=[...data].sort(byDesc).filter(e=>!q||e.date.includes(q)||(e.note||'').toLowerCase().includes(q)||(e.type||'').toLowerCase().includes(q));
+  $('list').innerHTML=rows.map(e=>`<tr class="${e.did?'':'off'}">
+    <td>${esc(e.date.slice(2))} <span class="no">${WD[toDate(e.date).getUTCDay()]}</span></td>
+    <td>${e.did?'有屙':'冇屙'}</td>
+    <td>${tag(e)}</td>
+    <td class="note hideS" title="${esc(e.note||'')}">${esc(e.note||'')}</td>
+    <td>${hasPhoto(e)?`<img src="${e.photo}" loading="lazy" alt="相片" data-act="photo" data-id="${e.id}">`:''}</td>
+    <td class="act"><button class="x g" data-act="edit" data-id="${e.id}">修改</button><button class="x del" data-act="del" data-id="${e.id}">刪除</button></td>
+  </tr>`).join('')||`<tr><td colspan="6" class="no">${q?'搵唔到相符紀錄':'未有紀錄'}</td></tr>`;
+}
+$('search').oninput=renderList;
+
+/* ---------- 相簿 / 睇大相 ---------- */
+const photoList=()=>data.filter(hasPhoto).sort(byDesc);
+function renderGallery(){
+  const p=photoList();
+  $('galCount').textContent=`${p.length} 張`;
+  $('gallery').innerHTML=p.length?p.map(e=>`<figure data-act="photo" data-id="${e.id}"><img src="${e.photo}" loading="lazy" alt="${esc(e.date)} 相片"><figcaption>${e.date.slice(5).replace('-','/')}${typeNum(e)?' · '+typeNum(e):''}</figcaption></figure>`).join('')
+    :'<div class="no" style="grid-column:1/-1">未有相片</div>';
+}
+let lbList=[],lbIdx=0;
+function openPhoto(id){lbList=photoList();lbIdx=lbList.findIndex(e=>e.id===id);if(lbIdx<0)return;$('lb').classList.add('show');showLb()}
+function showLb(){
+  const e=lbList[lbIdx],tn=typeNum(e);
+  $('lbImg').src=e.photo;
+  $('lbCap').innerHTML=`<b>${esc(e.date)} ${e.did?'有屙':'冇屙'}</b>${tn?' · '+esc(TYPES[tn-1]):''}${e.note?`<br>${esc(e.note)}`:''}<br><small>${lbIdx+1} / ${lbList.length}</small>`;
+  $('lbPrev').style.visibility=lbIdx===0?'hidden':'visible';
+  $('lbNext').style.visibility=lbIdx===lbList.length-1?'hidden':'visible';
+}
+const closeLb=()=>$('lb').classList.remove('show');
+const lbMove=n=>{const i=lbIdx+n;if(i>=0&&i<lbList.length){lbIdx=i;showLb()}};
+$('lbPrev').onclick=()=>lbMove(-1);$('lbNext').onclick=()=>lbMove(1);$('lbClose').onclick=closeLb;
+$('lbEdit').onclick=()=>{const id=lbList[lbIdx].id;closeLb();startEdit(id)};
+$('lb').onclick=ev=>{if(ev.target.id==='lb')closeLb()};
+document.addEventListener('keydown',ev=>{
+  if(!$('lb').classList.contains('show'))return;
+  if(ev.key==='Escape')closeLb();if(ev.key==='ArrowLeft')lbMove(-1);if(ev.key==='ArrowRight')lbMove(1);
+});
+let tx=null;
+$('lb').addEventListener('touchstart',ev=>{tx=ev.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)lbMove(dx>0?-1:1)});
+
+/* ---------- 備份 ---------- */
+function renderStorage(){
+  const kb=Math.round((localStorage.getItem(KEY)||'').length*2/1024);
+  $('storage').textContent=`${data.length} 條 · 約 ${kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB'}`;
+}
+$('export').onclick=()=>{
+  const backup={app:'shit-diary',version:4,exportedAt:new Date().toISOString(),entries:data};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:'application/json'}));
+  a.download='shit-diary-'+today()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('已匯出備份');
+};
+let importMode='merge';
+$('importMerge').onclick=()=>{importMode='merge';$('importFile').click()};
+$('importReplace').onclick=()=>{importMode='replace';$('importFile').click()};
+const validEntry=e=>e&&typeof e==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.id!==undefined&&!isNaN(Number(e.id));
+$('importFile').onchange=ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=async()=>{
+    let parsed;
+    try{parsed=JSON.parse(r.result)}catch{return toast('檔案格式錯誤,唔係有效嘅 JSON')}
+    const list=Array.isArray(parsed)?parsed:parsed&&parsed.entries;
+    if(!Array.isArray(list))return toast('搵唔到紀錄資料');
+    const clean=list.filter(validEntry).map(e=>({id:Number(e.id),date:e.date,did:!!e.did,type:String(e.type||''),note:String(e.note||''),photo:String(e.photo||'')}));
+    const skipped=list.length-clean.length,old=data;
+    let added=clean.length;
+    if(importMode==='replace'){
+      if(!await ask(`會清除現有 ${data.length} 條紀錄,改用備份入面 ${clean.length} 條,確定?`))return;
+      data=clean;
+    }else{
+      const ids=new Set(data.map(e=>e.id));
+      const fresh=clean.filter(e=>!ids.has(e.id));
+      added=fresh.length;data=data.concat(fresh);
+    }
+    if(!persist()){data=old;return}
+    resetForm();render();
+    toast(`匯入完成:${importMode==='replace'?'取代為':'新增'} ${added} 條`+(skipped?`,略過 ${skipped} 條`:''));
+  };
+  r.readAsText(file);ev.target.value='';
+};
+
+function render(){renderKpis();renderCal();renderChart();renderTypes();renderList();renderGallery();renderStorage()}
+render();
+</script>
+</body>
+</html>
