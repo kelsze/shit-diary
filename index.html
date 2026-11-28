@@ -119,6 +119,8 @@
   #dlg.show{display:flex}
   #dlg .box{background:#fff;border-radius:12px;padding:16px;max-width:340px;width:100%}
   #dlg p{margin:0 0 12px;font-size:14px}
+  #warn{background:#fbe9e7;color:#8a1f12;border:1px solid #f2c4bd;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+  #warn b{display:block;margin-bottom:2px}
   #toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2f241a;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:101}
   #toast.show{opacity:1}
 
@@ -143,6 +145,10 @@
     <span class="pill" id="pill"></span>
   </header>
 
+  <div id="warn" hidden>
+    <b>呢個開法唔可以儲存資料</b>
+    你可能喺 WhatsApp 或者檔案預覽入面直接開咗呢個網頁，呢類檢視器唔俾網頁儲存紀錄。請改用 Safari 或 Chrome 開網址（或者將檔案儲存落部機，再用瀏覽器開）。而家輸入嘅紀錄關咗頁就會唔見，有需要請先「匯出」。
+  </div>
   <section class="kpis" id="kpis"></section>
 
   <div class="grid">
@@ -258,7 +264,9 @@
 <script>
 const KEY='shitDiary';
 let data=[];
-try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[]}catch{data=[]}
+/* 檢查瀏覽器可唔可以儲存 (WhatsApp 內置檢視器、檔案預覽通常唔得) */
+const storageOK=(()=>{try{const k='__sd_test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch{return false}})();
+if(storageOK){try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[]}catch{data=[]}}
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -296,28 +304,38 @@ let cal={y:+t0.slice(0,4),m:+t0.slice(5,7)-1};
 $('date').value=t0;
 
 function persist(){
+  if(!storageOK)return true; // 暫存喺記憶體,頂部已有提示
   try{localStorage.setItem(KEY,JSON.stringify(data));return true}
-  catch(e){toast('儲存空間已滿,請匯出備份並刪除部分相片');return false}
+  catch(e){
+    const full=e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014);
+    toast(full?'儲存空間已滿,請匯出備份並刪除部分相片':'瀏覽器唔俾儲存,請用 Safari / Chrome 開');
+    return false;
+  }
 }
 
-function compress(file){
-  return new Promise((res,rej)=>{
-    const r=new FileReader();
-    r.onerror=rej;
-    r.onload=e=>{
-      const img=new Image();
-      img.onerror=rej;
-      img.onload=()=>{
-        const max=800,s=Math.min(1,max/Math.max(img.width,img.height));
-        const c=document.createElement('canvas');
-        c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
-        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-        res(c.toDataURL('image/jpeg',0.7));
-      };
-      img.src=e.target.result;
-    };
-    r.readAsDataURL(file);
-  });
+async function decodeImage(file){
+  if(window.createImageBitmap){
+    try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch{}
+    try{return await createImageBitmap(file)}catch{}
+  }
+  const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+  try{
+    const u=URL.createObjectURL(file);
+    try{return await load(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}
+  }catch{}
+  const dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
+  return load(dataUrl);
+}
+async function compress(file){
+  const img=await decodeImage(file);
+  const w=img.width,h=img.height;
+  if(!w||!h)throw new Error('empty');
+  const max=800,s=Math.min(1,max/Math.max(w,h));
+  const c=document.createElement('canvas');
+  c.width=Math.round(w*s);c.height=Math.round(h*s);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  if(img.close)img.close();
+  return c.toDataURL('image/jpeg',0.7);
 }
 
 /* ---------- 新增 / 修改 ---------- */
@@ -351,7 +369,10 @@ $('save').onclick=async()=>{
   if(!date)return toast('請揀日期');
   const f=$('photo').files[0];
   let newPhoto=null;
-  if(f){try{newPhoto=await compress(f)}catch{return toast('相片讀取失敗')}}
+  if(f){try{newPhoto=await compress(f)}catch{
+    const heic=/heic|heif/i.test(f.type+f.name);
+    return toast(heic?'讀唔到 HEIC 相片:請用 Safari 開,或將 iPhone 相機格式改做「最兼容」':'相片讀取失敗,請試另一張相或用 Safari / Chrome 開');
+  }}
   const fields={date,did:$('did').value==='1',type:$('type').value,note:$('note').value.trim()};
   if(editingId!==null){
     const e=data.find(x=>x.id===editingId);
@@ -360,13 +381,13 @@ $('save').onclick=async()=>{
     Object.assign(e,fields);
     if(newPhoto)e.photo=newPhoto;else if($('rmPhoto').checked)e.photo='';
     if(!persist()){Object.assign(e,old);return}
-    toast('已更新紀錄');
+    toast(storageOK?'已更新紀錄':'已暫存修改,關頁會唔見');
   }else{
     let id=Date.now();
     while(data.some(x=>x.id===id))id++;
     data.push({id,...fields,photo:newPhoto||''});
     if(!persist()){data.pop();return}
-    toast('已儲存');
+    toast(storageOK?'已儲存':'已暫存,關頁會唔見');
   }
   resetForm();render();
 };
@@ -558,6 +579,7 @@ $('lb').addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changed
 
 /* ---------- 備份 ---------- */
 function renderStorage(){
+  if(!storageOK){$('storage').textContent=`${data.length} 條 · 未儲存`;return}
   const kb=Math.round((localStorage.getItem(KEY)||'').length*2/1024);
   $('storage').textContent=`${data.length} 條 · 約 ${kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB'}`;
 }
@@ -597,10 +619,12 @@ $('importFile').onchange=ev=>{
     resetForm();render();
     toast(`匯入完成:${importMode==='replace'?'取代為':'新增'} ${added} 條`+(skipped?`,略過 ${skipped} 條`:''));
   };
+  r.onerror=()=>toast('讀唔到備份檔,請用 Safari / Chrome 開');
   r.readAsText(file);ev.target.value='';
 };
 
 function render(){renderKpis();renderCal();renderChart();renderTypes();renderList();renderGallery();renderStorage()}
+if(!storageOK)$('warn').hidden=false;
 render();
 </script>
 </body>
