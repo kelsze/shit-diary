@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-<title>屎記 Shit Diary</title>
+<title>Shit diary - 屎記</title>
 <style>
   :root{
     --bg:#f3eee8;--panel:#fff;--line:#e8e0d6;--ink:#2f241a;--mute:#86786a;
@@ -153,7 +153,9 @@
   #warn{background:#fbe9e7;color:#8a1f12;border:1px solid #f2c4bd;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px}
   #warn b{display:block;margin-bottom:2px}
   .hR{display:flex;align-items:center;gap:6px}
-  #installBtn{width:auto;padding:4px 10px;font-size:12px}
+  #installBtn,#langBtn{width:auto;padding:4px 10px;font-size:12px;white-space:nowrap}
+  header h1{white-space:nowrap}
+  @media(max-width:480px){header h1{font-size:16px;letter-spacing:0}header .pill{display:none}.hR{gap:4px}#installBtn,#langBtn{padding:4px 8px}}
   #installDlg .box{max-width:380px}
   #installDlg ol{margin:6px 0 10px;padding-left:20px;font-size:13px;line-height:1.6}
   #installDlg .note{font-size:12px;color:var(--mute);background:var(--soft);border-radius:8px;padding:8px;margin-bottom:10px}
@@ -204,21 +206,21 @@
 <body>
 <div class="app">
   <header>
-    <div style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="34" height="34" style="border-radius:9px;display:block"><div><h1>屎記</h1><div class="sub" id="todayLbl"></div></div></div>
-    <div class="hR"><button id="installBtn" class="ghost" hidden>安裝到主畫面</button><span class="pill" id="pill"></span></div>
+    <div style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="34" height="34" style="border-radius:9px;display:block"><div><h1>Shit diary - 屎記</h1><div class="sub" id="todayLbl"></div></div></div>
+    <div class="hR"><button id="installBtn" class="ghost" hidden data-i18n="install">安裝到主畫面</button><button id="langBtn" class="ghost">EN</button><span class="pill" id="pill"></span></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="分頁">
-    <button role="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></button>
-    <button role="tab" data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>月曆</span></button>
-    <button role="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>統計</span></button>
-    <button role="tab" data-tab="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>相簿</span></button>
-    <button role="tab" data-tab="records"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>紀錄</span></button>
+  <nav class="tabs" role="tablist" data-i18n-aria="tabs" aria-label="分頁">
+    <button role="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="tab_home">首頁</span></button>
+    <button role="tab" data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="tab_cal">月曆</span></button>
+    <button role="tab" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="tab_stats">統計</span></button>
+    <button role="tab" data-tab="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span data-i18n="tab_gallery">相簿</span></button>
+    <button role="tab" data-tab="records"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="tab_records">紀錄</span></button>
   </nav>
 
   <div id="warn" hidden>
-    <b>呢個開法唔可以儲存資料</b>
-    你可能喺 WhatsApp 或者檔案預覽入面直接開咗呢個網頁，呢類檢視器唔俾網頁儲存紀錄。請改用 Safari 或 Chrome 開網址（或者將檔案儲存落部機，再用瀏覽器開）。而家輸入嘅紀錄關咗頁就會唔見，有需要請先「匯出」。
+    <b data-i18n="warn_title">呢個開法唔可以儲存資料</b>
+    <span data-i18n="warn_body">你可能喺 WhatsApp 或者檔案預覽入面直接開咗呢個網頁，呢類檢視器唔俾網頁儲存紀錄。請改用 Safari 或 Chrome 開網址（或者將檔案儲存落部機，再用瀏覽器開）。而家輸入嘅紀錄關咗頁就會唔見，有需要請先「匯出」。</span>
   </div>
 
   <!-- 首頁 -->
@@ -226,25 +228,25 @@
     <section class="kpis" id="kpis"></section>
     <div class="grid">
       <section class="panel c5" id="formPanel">
-        <div class="ph"><h2 id="formTitle">新增紀錄</h2><button class="x ghost" id="cancelEdit" hidden>取消修改</button></div>
+        <div class="ph"><h2 id="formTitle">新增紀錄</h2><button class="x ghost" id="cancelEdit" hidden data-i18n="cancel_edit">取消修改</button></div>
         <div class="f2">
-          <div><label for="date">日期</label><input type="date" id="date"></div>
-          <div><label for="did">有冇屙</label><select id="did"><option value="1">有屙</option><option value="0">冇屙</option></select></div>
+          <div><label for="date" data-i18n="date">日期</label><input type="date" id="date"></div>
+          <div><label for="did" data-i18n="did">有冇屙</label><select id="did"><option value="1" data-i18n="yes">有屙</option><option value="0" data-i18n="no">冇屙</option></select></div>
         </div>
-        <label for="type">形態 (Bristol)</label>
+        <label for="type" data-i18n="type_label">形態 (Bristol)</label>
         <select id="type"></select>
-        <label for="note">備註</label>
-        <input id="note" placeholder="食咗乜、肚痛、咖啡…">
+        <label for="note" data-i18n="note">備註</label>
+        <input id="note" data-i18n-ph="note_ph" placeholder="食咗乜、肚痛、咖啡…">
         <label for="photo" id="photoLabel">相片</label>
         <div id="curPhoto" hidden>
-          <img id="curImg" alt="現有相片">
-          <label><input type="checkbox" id="rmPhoto"> 刪除呢張相</label>
+          <img id="curImg" alt="現有相片" data-i18n-alt="cur_photo">
+          <label><input type="checkbox" id="rmPhoto"> <span data-i18n="rm_photo">刪除呢張相</span></label>
         </div>
         <input type="file" id="photo" accept="image/*">
         <div class="btns"><button id="save">儲存</button></div>
       </section>
       <section class="panel c7">
-        <div class="ph"><h2>最近紀錄</h2><button class="x ghost" data-goto="records">睇全部</button></div>
+        <div class="ph"><h2 data-i18n="recent">最近紀錄</h2><button class="x ghost" data-goto="records" data-i18n="see_all">睇全部</button></div>
         <div id="recent"></div>
       </section>
     </div>
@@ -255,20 +257,20 @@
     <div class="grid">
       <section class="panel c7">
         <div class="ph">
-          <h2>月曆</h2>
+          <h2 data-i18n="calendar">月曆</h2>
           <div class="calNav">
-            <button class="x ghost" id="calPrev" aria-label="上個月">‹</button>
+            <button class="x ghost" id="calPrev" data-i18n-aria="prev_month" aria-label="上個月">‹</button>
             <b id="calTitle"></b>
-            <button class="x ghost" id="calNext" aria-label="下個月">›</button>
-            <button class="x ghost" id="calToday">今月</button>
+            <button class="x ghost" id="calNext" data-i18n-aria="next_month" aria-label="下個月">›</button>
+            <button class="x ghost" id="calToday" data-i18n="this_month">今月</button>
           </div>
         </div>
         <div class="cal" id="cal"></div>
         <div class="legend">
-          <span><i style="background:#e2c2a2"></i>1 次</span>
-          <span><i style="background:#a8713f"></i>2 次+</span>
-          <span><i style="background:#e6e6e6"></i>冇屙</span>
-          <span><i style="background:var(--ok);border-radius:50%"></i>有相</span>
+          <span><i style="background:#e2c2a2"></i><b data-i18n="leg1" style="font-weight:400">1 次</b></span>
+          <span><i style="background:#a8713f"></i><b data-i18n="leg2" style="font-weight:400">2 次+</b></span>
+          <span><i style="background:#e6e6e6"></i><b data-i18n="leg_no" style="font-weight:400">冇屙</b></span>
+          <span><i style="background:var(--ok);border-radius:50%"></i><b data-i18n="leg_photo" style="font-weight:400">有相</b></span>
           <span id="calSum" style="margin-left:auto"></span>
         </div>
       </section>
@@ -281,10 +283,10 @@
     <div class="grid">
       <section class="panel c7">
         <div class="ph">
-          <h2>每星期頻率</h2>
-          <select id="chartMode" aria-label="圖表模式">
-            <option value="times">次數</option>
-            <option value="days">日數</option>
+          <h2 data-i18n="weekly">每星期頻率</h2>
+          <select id="chartMode" data-i18n-aria="chart_mode" aria-label="圖表模式">
+            <option value="times" data-i18n="times">次數</option>
+            <option value="days" data-i18n="days">日數</option>
           </select>
         </div>
         <div id="chart"></div>
@@ -292,11 +294,11 @@
       </section>
       <section class="panel c5">
         <div class="ph">
-          <h2>形態統計</h2>
-          <select id="typeRange" aria-label="統計範圍">
-            <option value="30">近 30 日</option>
-            <option value="90">近 90 日</option>
-            <option value="all">全部</option>
+          <h2 data-i18n="types">形態統計</h2>
+          <select id="typeRange" data-i18n-aria="range" aria-label="統計範圍">
+            <option value="30" data-i18n="r30">近 30 日</option>
+            <option value="90" data-i18n="r90">近 90 日</option>
+            <option value="all" data-i18n="rall">全部</option>
           </select>
         </div>
         <div id="typeStats"></div>
@@ -308,7 +310,7 @@
   <!-- 相簿 -->
   <div class="pane" id="tab-gallery" role="tabpanel">
     <section class="panel">
-      <div class="ph"><h2>相簿</h2><span class="meta" id="galCount"></span></div>
+      <div class="ph"><h2 data-i18n="gallery">相簿</h2><span class="meta" id="galCount"></span></div>
       <div class="galWrap" id="gallery"></div>
     </section>
   </div>
@@ -318,46 +320,46 @@
     <div class="grid">
       <section class="panel c8">
         <div class="ph">
-          <h2>全部紀錄</h2>
-          <input class="search" id="search" placeholder="搜尋日期 / 備註" aria-label="搜尋">
+          <h2 data-i18n="all_records">全部紀錄</h2>
+          <input class="search" id="search" placeholder="搜尋日期 / 備註" aria-label="搜尋" data-i18n-ph="search_ph" data-i18n-aria="search">
         </div>
         <div class="tableWrap">
           <table>
-            <thead><tr><th>日期</th><th>狀態</th><th>形態</th><th class="hideS">備註</th><th>相</th><th></th></tr></thead>
+            <thead><tr><th data-i18n="th_date">日期</th><th data-i18n="th_status">狀態</th><th data-i18n="th_type">形態</th><th class="hideS" data-i18n="th_note">備註</th><th data-i18n="th_photo">相</th><th></th></tr></thead>
             <tbody id="list"></tbody>
           </table>
         </div>
       </section>
       <section class="panel c4">
-        <div class="ph"><h2>備份</h2><span class="meta" id="storage"></span></div>
+        <div class="ph"><h2 data-i18n="backup">備份</h2><span class="meta" id="storage"></span></div>
         <div class="btns" style="margin-top:0">
-          <button class="g" id="export">匯出</button>
-          <button class="ghost" id="importMerge">匯入 (合併)</button>
-          <button class="ghost" id="importReplace">匯入 (取代)</button>
+          <button class="g" id="export" data-i18n="export">匯出</button>
+          <button class="ghost" id="importMerge" data-i18n="import_merge">匯入 (合併)</button>
+          <button class="ghost" id="importReplace" data-i18n="import_replace">匯入 (取代)</button>
         </div>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
-        <div class="hint">資料只存喺呢個瀏覽器。合併：加入未有嘅紀錄；取代：全部改用備份。記得定期匯出。</div>
+        <div class="hint" data-i18n="backup_hint">資料只存喺呢個瀏覽器。合併：加入未有嘅紀錄；取代：全部改用備份。記得定期匯出。</div>
       </section>
     </div>
   </div>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="相片">
-  <img id="lbImg" alt="相片">
+  <img id="lbImg" alt="相片" data-i18n-alt="photo_word">
   <div class="cap" id="lbCap"></div>
   <div class="nav">
-    <button id="lbPrev">‹ 上一張</button>
-    <button id="lbEdit">修改紀錄</button>
-    <button id="lbClose">關閉</button>
-    <button id="lbNext">下一張 ›</button>
+    <button id="lbPrev" data-i18n="lb_prev">‹ 上一張</button>
+    <button id="lbEdit" data-i18n="lb_edit">修改紀錄</button>
+    <button id="lbClose" data-i18n="lb_close">關閉</button>
+    <button id="lbNext" data-i18n="lb_next">下一張 ›</button>
   </div>
 </div>
-<div id="dlg" role="dialog" aria-modal="true"><div class="box"><p id="dlgMsg"></p><div class="btns"><button class="ghost" id="dlgNo">取消</button><button id="dlgYes">確定</button></div></div></div>
+<div id="dlg" role="dialog" aria-modal="true"><div class="box"><p id="dlgMsg"></p><div class="btns"><button class="ghost" id="dlgNo" data-i18n="cancel">取消</button><button id="dlgYes" data-i18n="ok">確定</button></div></div></div>
 <div id="toast" role="status"></div>
 <div id="installDlg" class="dlgWrap" role="dialog" aria-modal="true" aria-labelledby="insTitle"><div class="box">
-  <h3 id="insTitle">安裝到主畫面</h3>
+  <h3 id="insTitle" data-i18n="ins_title">安裝到主畫面</h3>
   <div id="insBody"></div>
-  <div class="btns"><button id="insClose">知道</button></div>
+  <div class="btns"><button id="insClose" data-i18n="got_it">知道</button></div>
 </div></div>
 
 <script>
@@ -378,13 +380,149 @@ const dayDiff=(a,b)=>Math.round((toDate(a)-toDate(b))/864e5);
 const weekStart=s=>{const d=toDate(s);d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return fmt(d)};
 const byDesc=(a,b)=>b.date.localeCompare(a.date)||b.id-a.id;
 const hasPhoto=e=>e.photo&&String(e.photo).startsWith('data:image/');
-const WD=['日','一','二','三','四','五','六'];
 
 const TYPES=['1 硬粒粒','2 香腸狀有粒','3 香腸有裂紋','4 順滑香腸 (理想)','5 軟塊','6 糊狀','7 水狀'];
 const SHORT=['未填','硬粒','有粒','裂紋','順滑','軟塊','糊狀','水狀'];
 const TYPE_COL=['#a39a90','#7a3f12','#b5651d','#5aa86a','#2e8b57','#d4a72c','#d9822b','#c0392b'];
 const typeNum=e=>{const n=parseInt(e.type);return n>=1&&n<=7?n:0};
-$('type').innerHTML='<option value="">-</option>'+TYPES.map(t=>`<option>${t}</option>`).join('');
+/* ---------- 語言 / Language ---------- */
+const TYPES_EN=['1 Separate hard lumps','2 Lumpy sausage','3 Cracked sausage','4 Smooth sausage (ideal)','5 Soft blobs','6 Mushy','7 Watery'];
+const SHORT_EN=['None','Lumps','Lumpy','Cracked','Smooth','Soft','Mushy','Watery'];
+const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pl=(n,w)=>`${n} ${w}${n==1?'':'s'}`;
+const I18N={
+zh:{
+  tabs:'分頁',tab_home:'首頁',tab_cal:'月曆',tab_stats:'統計',tab_gallery:'相簿',tab_records:'紀錄',
+  install:'安裝到主畫面',lang_btn:'EN',lang_aria:'Switch to English',
+  warn_title:'呢個開法唔可以儲存資料',
+  warn_body:'你可能喺 WhatsApp 或者檔案預覽入面直接開咗呢個網頁，呢類檢視器唔俾網頁儲存紀錄。請改用 Safari 或 Chrome 開網址（或者將檔案儲存落部機，再用瀏覽器開）。而家輸入嘅紀錄關咗頁就會唔見，有需要請先「匯出」。',
+  new_entry:'新增紀錄',edit_entry:d=>`修改紀錄 · ${d}`,new_entry_on:d=>`新增紀錄 · ${d}`,cancel_edit:'取消修改',
+  date:'日期',did:'有冇屙',yes:'有屙',no:'冇屙',type_label:'形態 (Bristol)',note:'備註',note_ph:'食咗乜、肚痛、咖啡…',
+  photo:'相片',photo_replace:'相片 (揀新相會取代)',cur_photo:'現有相片',rm_photo:'刪除呢張相',save:'儲存',save_edit:'儲存修改',
+  recent:'最近紀錄',see_all:'睇全部',calendar:'月曆',prev_month:'上個月',next_month:'下個月',this_month:'今月',
+  leg1:'1 次',leg2:'2 次+',leg_no:'冇屙',leg_photo:'有相',
+  weekly:'每星期頻率',chart_mode:'圖表模式',times:'次數',days:'日數',
+  types:'形態統計',range:'統計範圍',r30:'近 30 日',r90:'近 90 日',rall:'全部',
+  gallery:'相簿',all_records:'全部紀錄',search_ph:'搜尋日期 / 備註',search:'搜尋',
+  th_date:'日期',th_status:'狀態',th_type:'形態',th_note:'備註',th_photo:'相',
+  backup:'備份',export:'匯出',import_merge:'匯入 (合併)',import_replace:'匯入 (取代)',
+  backup_hint:'資料只存喺呢個瀏覽器。合併：加入未有嘅紀錄；取代：全部改用備份。記得定期匯出。',
+  lb_prev:'‹ 上一張',lb_edit:'修改紀錄',lb_close:'關閉',lb_next:'下一張 ›',cancel:'取消',ok:'確定',got_it:'知道',
+  storage_full:'儲存空間已滿,請匯出備份並刪除部分相片',storage_blocked:'瀏覽器唔俾儲存,請用 Safari / Chrome 開',
+  pick_date:'請揀日期',heic_fail:'讀唔到 HEIC 相片:請用 Safari 開,或將 iPhone 相機格式改做「最兼容」',
+  photo_fail:'相片讀取失敗,請試另一張相或用 Safari / Chrome 開',
+  updated:'已更新紀錄',updated_tmp:'已暫存修改,關頁會唔見',saved:'已儲存',saved_tmp:'已暫存,關頁會唔見',
+  confirm_del:'確定刪除呢條紀錄?',deleted:'已刪除',exported:'已匯出備份',
+  bad_json:'檔案格式錯誤,唔係有效嘅 JSON',no_entries:'搵唔到紀錄資料',
+  confirm_replace:(a,b)=>`會清除現有 ${a} 條紀錄,改用備份入面 ${b} 條,確定?`,
+  import_done:(rep,n,sk)=>`匯入完成:${rep?'取代為':'新增'} ${n} 條`+(sk?`,略過 ${sk} 條`:''),
+  read_backup_fail:'讀唔到備份檔,請用 Safari / Chrome 開',installed:'已安裝到主畫面',
+  pill_none:'未有紀錄',pill_today:'今日有屙',pill_gap:n=>`${n} 日冇屙`,
+  u_day:()=>'日',u_time:()=>'次',
+  kpi_last:'距上次',kpi_last_sub:d=>`上次 ${d}`,kpi_week:'今個星期',kpi_week_sub:d=>`由 ${d} 起`,
+  kpi_30:'近 30 日',kpi_30_sub:'有屙日數',kpi_avg:'平均間隔',kpi_avg_sub:'有屙日之間',kpi_good:'正常形態',kpi_good_sub:'近 30 日 3-4 型',
+  wd:['日','一','二','三','四','五','六'],wd_head:['一','二','三','四','五','六','日'],
+  today_lbl:(d,w)=>`${d} 星期${w}`,cal_title:(y,m)=>`${y} 年 ${m} 月`,cal_no:'冇',
+  cal_sum:(d,n)=>`本月 ${d} 日 · ${n} 次`,day_title:(d,w)=>`${d} 星期${w}`,
+  add_on_day:'喺呢日新增',collapse:'收起',edit:'修改',del:'刪除',day_empty:'呢日未有紀錄',
+  day_hint_title:'當日紀錄',day_hint:'撳月曆上面嘅日子睇嗰日嘅紀錄',
+  chart_aria:'每星期頻率圖表',week_tip:(d,v)=>`${d} 起:${v}`,
+  chart_info:(a,m)=>`<span style="color:var(--ok)">- - -</span> 平均 ${a} ${m==='times'?'次':'日'}/星期 · 淺色 = 今個星期`,
+  types_l:null,short:null,untyped:'未填',type_count:(c,p)=>`${c} 次 · ${p}%`,no_period:'呢段時間未有屙屎紀錄',
+  hard:'偏硬',normal:'正常',soft:'偏稀',
+  recent_empty:'未有紀錄,用左邊表格新增第一條',no_match:'搵唔到相符紀錄',no_records:'未有紀錄',
+  gal_count:n=>`共 ${n} 張`,no_photos:'未有相片',month_title:(y,m)=>`${y} 年 ${m} 月`,n_photos:n=>`${n} 張`,
+  day_cap:d=>`${d} 日`,photo_alt:d=>`${d} 相片`,
+  storage_unsaved:n=>`${n} 條 · 未儲存`,storage_info:(n,s)=>`${n} 條 · 約 ${s}`,
+  ins_title:'安裝到主畫面',
+  ins_file:'而家係直接開緊個 HTML 檔案,手機唔可以咁樣安裝。請用網址開 (例如 GitHub Pages),再按以下步驟。',
+  ins_inapp:'你而家喺 App 內置瀏覽器 (例如 WhatsApp) 入面,唔可以安裝。',
+  ins_inapp_ios:'<li>撳右上角或者下面嘅選單</li><li>揀「用 Safari 開啟」</li>',
+  ins_inapp_and:'<li>撳右上角 ⋮</li><li>揀「用 Chrome 開啟」/「喺瀏覽器開啟」</li>',
+  ins_inapp_then:'<li>開咗之後再撳「安裝到主畫面」</li>',
+  ins_ios:'<li>用 <b>Safari</b> 開呢個網址</li><li>撳下面嘅「分享」按鈕 (方格加向上箭咀)</li><li>向下捲,揀「<b>加入主畫面</b>」</li><li>撳右上角「加入」</li>',
+  ins_and:'<li>用 <b>Chrome</b> 開呢個網址</li><li>撳右上角 ⋮</li><li>揀「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」</li>',
+  ins_desk:'<li>Chrome / Edge:撳網址列右邊嘅安裝圖示</li><li>或者喺選單揀「安裝 Shit diary - 屎記」</li><li>手機上就用 Safari / Chrome 開同一個網址</li>',
+  ins_generic:'<li>iPhone:Safari 分享 →「加入主畫面」</li><li>Android:Chrome ⋮ →「安裝應用程式」</li>',
+  ins_note_ios:'注意:iPhone 主畫面 App 同 Safari 嘅資料係分開存。如果之前喺 Safari 記錄過,請先喺 Safari「匯出」,再喺主畫面 App「匯入 (合併)」。',
+  ins_note:'注意:安裝前已經喺瀏覽器記錄嘅資料通常會保留;想穩陣可以先「匯出」一次。',
+  photo_word:'相片'
+},
+en:{
+  tabs:'Tabs',tab_home:'Home',tab_cal:'Calendar',tab_stats:'Stats',tab_gallery:'Photos',tab_records:'Records',
+  install:'Install app',lang_btn:'中文',lang_aria:'轉做繁體中文',
+  warn_title:'Data cannot be saved here',
+  warn_body:'You may have opened this page inside WhatsApp or a file preview, which does not allow websites to save data. Please open the link in Safari or Chrome instead (or save the file to your device and open it in a browser). Anything you enter now will be lost when you close the page, so export first if needed.',
+  new_entry:'New entry',edit_entry:d=>`Edit entry · ${d}`,new_entry_on:d=>`New entry · ${d}`,cancel_edit:'Cancel edit',
+  date:'Date',did:'Pooped?',yes:'Pooped',no:'No poop',type_label:'Type (Bristol)',note:'Note',note_ph:'Food, tummy ache, coffee…',
+  photo:'Photo',photo_replace:'Photo (a new one replaces it)',cur_photo:'Current photo',rm_photo:'Remove this photo',save:'Save',save_edit:'Save changes',
+  recent:'Recent',see_all:'See all',calendar:'Calendar',prev_month:'Previous month',next_month:'Next month',this_month:'Today',
+  leg1:'1×',leg2:'2×+',leg_no:'No poop',leg_photo:'Photo',
+  weekly:'Weekly frequency',chart_mode:'Chart mode',times:'Times',days:'Days',
+  types:'Stool types',range:'Range',r30:'Last 30 days',r90:'Last 90 days',rall:'All time',
+  gallery:'Photos',all_records:'All records',search_ph:'Search date / note',search:'Search',
+  th_date:'Date',th_status:'Status',th_type:'Type',th_note:'Note',th_photo:'Photo',
+  backup:'Backup',export:'Export',import_merge:'Import (merge)',import_replace:'Import (replace)',
+  backup_hint:'Data is stored only in this browser. Merge adds missing entries; Replace swaps everything for the backup. Export regularly.',
+  lb_prev:'‹ Prev',lb_edit:'Edit entry',lb_close:'Close',lb_next:'Next ›',cancel:'Cancel',ok:'OK',got_it:'Got it',
+  storage_full:'Storage is full. Export a backup and remove some photos',storage_blocked:'This browser blocks saving. Open in Safari / Chrome',
+  pick_date:'Please pick a date',heic_fail:'Cannot read HEIC photo. Open in Safari, or set iPhone camera format to "Most Compatible"',
+  photo_fail:'Could not read the photo. Try another one or open in Safari / Chrome',
+  updated:'Entry updated',updated_tmp:'Changes kept until you close the page',saved:'Saved',saved_tmp:'Kept until you close the page',
+  confirm_del:'Delete this entry?',deleted:'Deleted',exported:'Backup exported',
+  bad_json:'Invalid file: not valid JSON',no_entries:'No entries found in file',
+  confirm_replace:(a,b)=>`This will remove your ${a} entries and use the ${b} entries in the backup. Continue?`,
+  import_done:(rep,n,sk)=>`Import done: ${rep?'replaced with':'added'} ${n}`+(sk?`, skipped ${sk}`:''),
+  read_backup_fail:'Could not read the backup. Open in Safari / Chrome',installed:'Installed to home screen',
+  pill_none:'No records',pill_today:'Pooped today',pill_gap:n=>`${pl(n,'day')} without`,
+  u_day:n=>n==1?'day':'days',u_time:n=>n==1?'time':'times',
+  kpi_last:'Since last',kpi_last_sub:d=>`Last ${d}`,kpi_week:'This week',kpi_week_sub:d=>`Since ${d}`,
+  kpi_30:'Last 30 days',kpi_30_sub:'Days pooped',kpi_avg:'Avg gap',kpi_avg_sub:'Between poop days',kpi_good:'Normal type',kpi_good_sub:'Type 3-4, last 30 days',
+  wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],wd_head:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+  today_lbl:(d,w)=>`${d} ${w}`,cal_title:(y,m)=>`${MON_EN[m-1]} ${y}`,cal_no:'no',
+  cal_sum:(d,n)=>`This month: ${pl(d,'day')} · ${n}×`,day_title:(d,w)=>`${d} ${w}`,
+  add_on_day:'Add on this day',collapse:'Close',edit:'Edit',del:'Delete',day_empty:'No entries on this day',
+  day_hint_title:'Day entries',day_hint:'Tap a date to see its entries',
+  chart_aria:'Weekly frequency chart',week_tip:(d,v)=>`Week of ${d}: ${v}`,
+  chart_info:(a,m)=>`<span style="color:var(--ok)">- - -</span> Avg ${a} ${m==='times'?'times':'days'}/week · light bar = this week`,
+  types_l:null,short:null,untyped:'No type',type_count:(c,p)=>`${c}× · ${p}%`,no_period:'No poops in this period',
+  hard:'Hard',normal:'Normal',soft:'Loose',
+  recent_empty:'No records yet. Add your first one with the form',no_match:'No matching records',no_records:'No records yet',
+  gal_count:n=>`${pl(n,'photo')}`,no_photos:'No photos yet',month_title:(y,m)=>`${MON_EN[m-1]} ${y}`,n_photos:n=>`${n}`,
+  day_cap:d=>`${d}`,photo_alt:d=>`Photo ${d}`,
+  storage_unsaved:n=>`${pl(n,'entry').replace('entrys','entries')} · not saved`,storage_info:(n,s)=>`${pl(n,'entry').replace('entrys','entries')} · ~${s}`,
+  ins_title:'Install to home screen',
+  ins_file:'You opened the HTML file directly, which cannot be installed on a phone. Open the website link (e.g. GitHub Pages) and follow these steps.',
+  ins_inapp:'You are in an in-app browser (e.g. WhatsApp), which cannot install apps.',
+  ins_inapp_ios:'<li>Tap the menu at the top right or bottom</li><li>Choose "Open in Safari"</li>',
+  ins_inapp_and:'<li>Tap ⋮ at the top right</li><li>Choose "Open in Chrome" / "Open in browser"</li>',
+  ins_inapp_then:'<li>Then tap "Install app" again</li>',
+  ins_ios:'<li>Open this link in <b>Safari</b></li><li>Tap the "Share" button (square with an up arrow)</li><li>Scroll down and choose "<b>Add to Home Screen</b>"</li><li>Tap "Add" at the top right</li>',
+  ins_and:'<li>Open this link in <b>Chrome</b></li><li>Tap ⋮ at the top right</li><li>Choose "<b>Install app</b>" or "<b>Add to Home screen</b>"</li>',
+  ins_desk:'<li>Chrome / Edge: click the install icon on the right of the address bar</li><li>Or choose "Install Shit diary - 屎記" from the menu</li><li>On your phone, open the same link in Safari / Chrome</li>',
+  ins_generic:'<li>iPhone: Safari Share → "Add to Home Screen"</li><li>Android: Chrome ⋮ → "Install app"</li>',
+  ins_note_ios:'Note: on iPhone, the home screen app and Safari store data separately. If you recorded in Safari before, Export there first, then Import (merge) in the home screen app.',
+  ins_note:'Note: data recorded in the browser before installing is usually kept. To be safe, Export once first.',
+  photo_word:'Photo'
+}};
+I18N.zh.types_l=TYPES;I18N.zh.short=SHORT;I18N.en.types_l=TYPES_EN;I18N.en.short=SHORT_EN;
+const LANG_KEY='shitDiaryLang';
+let lang=(()=>{try{const s=localStorage.getItem(LANG_KEY);if(s==='zh'||s==='en')return s}catch{}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
+const t=(k,...a)=>{const v=I18N[lang][k];return typeof v==='function'?v(...a):v};
+const typeLabel=n=>t('types_l')[n-1];
+function applyLang(){
+  document.documentElement.lang=lang==='zh'?'zh-HK':'en';
+  document.title='Shit diary - 屎記';
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>el.alt=t(el.dataset.i18nAlt));
+  const tv=$('type').value;
+  $('type').innerHTML='<option value="">-</option>'+TYPES.map((v,i)=>`<option value="${v}">${esc(typeLabel(i+1))}</option>`).join('');
+  $('type').value=tv;
+  $('langBtn').textContent=t('lang_btn');$('langBtn').setAttribute('aria-label',t('lang_aria'));
+  updateFormText();
+}
 
 /* 提示 / 確認 (唔用瀏覽器原生 alert,手機同預覽都穩陣啲) */
 let toastT;
@@ -407,7 +545,7 @@ function persist(){
   try{localStorage.setItem(KEY,JSON.stringify(data));return true}
   catch(e){
     const full=e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014);
-    toast(full?'儲存空間已滿,請匯出備份並刪除部分相片':'瀏覽器唔俾儲存,請用 Safari / Chrome 開');
+    toast(t(full?'storage_full':'storage_blocked'));
     return false;
   }
 }
@@ -440,25 +578,32 @@ async function compress(file){
 /* ---------- 新增 / 修改 ---------- */
 function resetForm(){
   editingId=null;
-  $('formTitle').textContent='新增紀錄';
   $('formPanel').classList.remove('editing');
   $('cancelEdit').hidden=true;$('curPhoto').hidden=true;$('rmPhoto').checked=false;
-  $('photoLabel').textContent='相片';$('save').textContent='儲存';
   $('did').value='1';$('type').value='';$('note').value='';$('photo').value='';
   $('date').value=selectedDay||today();
+  addOnDayDate=null;
+  updateFormText();
+}
+let addOnDayDate=null;
+function updateFormText(){
+  const e=editingId!==null?data.find(x=>x.id===editingId):null;
+  $('formTitle').textContent=e?t('edit_entry',e.date):addOnDayDate?t('new_entry_on',addOnDayDate):t('new_entry');
+  $('save').textContent=t(e?'save_edit':'save');
+  $('photoLabel').textContent=t(e&&hasPhoto(e)?'photo_replace':'photo');
 }
 function startEdit(id){
   const e=data.find(x=>x.id===id);
   if(!e)return;
   editingId=id;
-  $('formTitle').textContent=`修改紀錄 · ${e.date}`;
   $('formPanel').classList.add('editing');
-  $('cancelEdit').hidden=false;$('save').textContent='儲存修改';
+  $('cancelEdit').hidden=false;
   $('date').value=e.date;$('did').value=e.did?'1':'0';
   $('type').value=typeNum(e)?TYPES[typeNum(e)-1]:'';
   $('note').value=e.note||'';$('photo').value='';$('rmPhoto').checked=false;
-  if(hasPhoto(e)){$('curImg').src=e.photo;$('curPhoto').hidden=false;$('photoLabel').textContent='相片 (揀新相會取代)'}
-  else{$('curPhoto').hidden=true;$('photoLabel').textContent='相片'}
+  if(hasPhoto(e)){$('curImg').src=e.photo;$('curPhoto').hidden=false}
+  else{$('curPhoto').hidden=true}
+  updateFormText();
   showTab('home');
   setTimeout(()=>$('formPanel').scrollIntoView({behavior:'smooth',block:'start'}),30);
 }
@@ -466,12 +611,12 @@ $('cancelEdit').onclick=resetForm;
 
 $('save').onclick=async()=>{
   const date=$('date').value;
-  if(!date)return toast('請揀日期');
+  if(!date)return toast(t('pick_date'));
   const f=$('photo').files[0];
   let newPhoto=null;
   if(f){try{newPhoto=await compress(f)}catch{
     const heic=/heic|heif/i.test(f.type+f.name);
-    return toast(heic?'讀唔到 HEIC 相片:請用 Safari 開,或將 iPhone 相機格式改做「最兼容」':'相片讀取失敗,請試另一張相或用 Safari / Chrome 開');
+    return toast(t(heic?'heic_fail':'photo_fail'));
   }}
   const fields={date,did:$('did').value==='1',type:$('type').value,note:$('note').value.trim()};
   if(editingId!==null){
@@ -481,22 +626,22 @@ $('save').onclick=async()=>{
     Object.assign(e,fields);
     if(newPhoto)e.photo=newPhoto;else if($('rmPhoto').checked)e.photo='';
     if(!persist()){Object.assign(e,old);return}
-    toast(storageOK?'已更新紀錄':'已暫存修改,關頁會唔見');
+    toast(t(storageOK?'updated':'updated_tmp'));
   }else{
     let id=Date.now();
     while(data.some(x=>x.id===id))id++;
     data.push({id,...fields,photo:newPhoto||''});
     if(!persist()){data.pop();return}
-    toast(storageOK?'已儲存':'已暫存,關頁會唔見');
+    toast(t(storageOK?'saved':'saved_tmp'));
   }
   resetForm();render();
 };
 
 async function del(id){
-  if(!await ask('確定刪除呢條紀錄?'))return;
+  if(!await ask(t('confirm_del')))return;
   data=data.filter(e=>e.id!==id);persist();
   if(editingId===id)resetForm();
-  render();toast('已刪除');
+  render();toast(t('deleted'));
 }
 
 document.addEventListener('click',ev=>{
@@ -508,72 +653,72 @@ document.addEventListener('click',ev=>{
   else if(el.dataset.act==='photo')openPhoto(id);
 });
 
-const tag=e=>{const n=typeNum(e);return n?`<span class="tag" style="background:${TYPE_COL[n]}">${n} ${SHORT[n]}</span>`:'<span class="no">-</span>'};
+const tag=e=>{const n=typeNum(e);return n?`<span class="tag" style="background:${TYPE_COL[n]}">${n} ${t('short')[n]}</span>`:'<span class="no">-</span>'};
 
 /* ---------- KPI ---------- */
 function renderKpis(){
-  const t=today();
-  const past=[...new Set(data.filter(e=>e.did&&e.date<=t).map(e=>e.date))].sort();
+  const td=today();
+  const past=[...new Set(data.filter(e=>e.did&&e.date<=td).map(e=>e.date))].sort();
   const last=past[past.length-1];
-  const gap=last?dayDiff(t,last):null;
+  const gap=last?dayDiff(td,last):null;
   const gaps=[];for(let i=1;i<past.length;i++)gaps.push(dayDiff(past[i],past[i-1]));
   const avg=gaps.length?(gaps.reduce((a,b)=>a+b,0)/gaps.length).toFixed(1):'-';
-  const d30=past.filter(x=>dayDiff(t,x)<30).length;
-  const ws=weekStart(t);
-  const wk=data.filter(e=>e.did&&e.date>=ws&&e.date<=t).length;
-  const r30=data.filter(e=>e.did&&typeNum(e)&&dayDiff(t,e.date)>=0&&dayDiff(t,e.date)<30);
+  const d30=past.filter(x=>dayDiff(td,x)<30).length;
+  const ws=weekStart(td);
+  const wk=data.filter(e=>e.did&&e.date>=ws&&e.date<=td).length;
+  const r30=data.filter(e=>e.did&&typeNum(e)&&dayDiff(td,e.date)>=0&&dayDiff(td,e.date)<30);
   const good=r30.length?Math.round(r30.filter(e=>[3,4].includes(typeNum(e))).length/r30.length*100):null;
 
   const pill=$('pill');
-  if(gap===null){pill.textContent='未有紀錄';pill.className='pill bad'}
-  else if(gap===0){pill.textContent='今日有屙';pill.className='pill'}
-  else{pill.textContent=`${gap} 日冇屙`;pill.className=gap>=3?'pill bad':'pill'}
+  if(gap===null){pill.textContent=t('pill_none');pill.className='pill bad'}
+  else if(gap===0){pill.textContent=t('pill_today');pill.className='pill'}
+  else{pill.textContent=t('pill_gap',gap);pill.className=gap>=3?'pill bad':'pill'}
 
   const k=(l,v,u,s,bad)=>`<div class="kpi${bad?' bad':''}"><div class="l">${l}</div><div class="v">${v}${u?`<small>${u}</small>`:''}</div><div class="s">${s}</div></div>`;
   $('kpis').innerHTML=
-    k('距上次',gap===null?'-':gap,'日',last?`上次 ${last.slice(5)}`:'未有紀錄',gap!==null&&gap>=3)+
-    k('今個星期',wk,'次',`由 ${ws.slice(5)} 起`)+
-    k('近 30 日',d30,'日',`有屙日數`)+
-    k('平均間隔',avg,avg==='-'?'':'日','有屙日之間')+
-    k('正常形態',good===null?'-':good,good===null?'':'%','近 30 日 3-4 型');
-  $('todayLbl').textContent=`${t} 星期${WD[toDate(t).getUTCDay()]}`;
+    k(t('kpi_last'),gap===null?'-':gap,gap===null?'':t('u_day',gap),last?t('kpi_last_sub',last.slice(5)):t('pill_none'),gap!==null&&gap>=3)+
+    k(t('kpi_week'),wk,t('u_time',wk),t('kpi_week_sub',ws.slice(5)))+
+    k(t('kpi_30'),d30,t('u_day',d30),t('kpi_30_sub'))+
+    k(t('kpi_avg'),avg,avg==='-'?'':t('u_day',2),t('kpi_avg_sub'))+
+    k(t('kpi_good'),good===null?'-':good,good===null?'':'%',t('kpi_good_sub'));
+  $('todayLbl').textContent=t('today_lbl',td,t('wd')[toDate(td).getUTCDay()]);
 }
 
 /* ---------- 月曆 ---------- */
 function renderCal(){
   const {y,m}=cal;
-  $('calTitle').textContent=`${y} 年 ${m+1} 月`;
+  $('calTitle').textContent=t('cal_title',y,m+1);
   const lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
   const dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
   const byDay={};
   data.forEach(e=>{const o=byDay[e.date]||(byDay[e.date]={p:0,n:0,ph:false});if(e.did)o.p++;else o.n++;if(hasPhoto(e))o.ph=true});
-  const t=today();
-  let h=['一','二','三','四','五','六','日'].map(x=>`<div class="h">${x}</div>`).join('');
+  const td=today();
+  let h=t('wd_head').map(x=>`<div class="h">${x}</div>`).join('');
   for(let i=0;i<lead;i++)h+='<div class="d empty"></div>';
   let mDays=0,mTimes=0;
   for(let d=1;d<=dim;d++){
     const ds=`${y}-${pad(m+1)}-${pad(d)}`,o=byDay[ds];
     let cls='d',sub='';
     if(o&&o.p){cls+=o.p>1?' p2':' p1';sub=o.p>1?`×${o.p}`:'';mDays++;mTimes+=o.p}
-    else if(o&&o.n){cls+=' none';sub='冇'}
-    if(ds===t)cls+=' today';if(ds===selectedDay)cls+=' sel';if(ds>t)cls+=' future';
+    else if(o&&o.n){cls+=' none';sub=t('cal_no')}
+    if(ds===td)cls+=' today';if(ds===selectedDay)cls+=' sel';if(ds>td)cls+=' future';
     h+=`<div class="${cls}" data-day="${ds}" title="${ds}">${o&&o.ph?'<span class="dot"></span>':''}<span>${d}</span>${sub?`<span class="c">${sub}</span>`:''}</div>`;
   }
   $('cal').innerHTML=h;
-  $('calSum').textContent=`本月 ${mDays} 日 · ${mTimes} 次`;
+  $('calSum').textContent=t('cal_sum',mDays,mTimes);
   const dd=$('dayDetail');
   if(selectedDay){
     const list=data.filter(e=>e.date===selectedDay).sort(byDesc);
-    dd.innerHTML=`<div class="ph"><h2>${selectedDay} 星期${WD[toDate(selectedDay).getUTCDay()]}</h2><span style="display:flex;gap:4px"><button class="x" id="addOnDay">喺呢日新增</button><button class="x ghost" id="closeDay">收起</button></span></div>`+
+    dd.innerHTML=`<div class="ph"><h2>${t('day_title',selectedDay,t('wd')[toDate(selectedDay).getUTCDay()])}</h2><span style="display:flex;gap:4px"><button class="x" id="addOnDay">${t('add_on_day')}</button><button class="x ghost" id="closeDay">${t('collapse')}</button></span></div>`+
       (list.length?list.map(e=>`<div class="mini">
-        ${hasPhoto(e)?`<img src="${e.photo}" alt="相片" data-act="photo" data-id="${e.id}">`:''}
-        <span class="t">${e.did?'有屙':'<span class="no">冇屙</span>'} ${tag(e)} ${esc(e.note||'')}</span>
-        <button class="x g" data-act="edit" data-id="${e.id}">修改</button>
-        <button class="x del" data-act="del" data-id="${e.id}">刪除</button></div>`).join('')
-       :'<div class="no">呢日未有紀錄</div>');
+        ${hasPhoto(e)?`<img src="${e.photo}" alt="${t('photo_word')}" data-act="photo" data-id="${e.id}">`:''}
+        <span class="t">${e.did?t('yes'):`<span class="no">${t('no')}</span>`} ${tag(e)} ${esc(e.note||'')}</span>
+        <button class="x g" data-act="edit" data-id="${e.id}">${t('edit')}</button>
+        <button class="x del" data-act="del" data-id="${e.id}">${t('del')}</button></div>`).join('')
+       :`<div class="no">${t('day_empty')}</div>`);
     $('closeDay').onclick=()=>{selectedDay=null;if(editingId===null)$('date').value=today();renderCal()};
-    $('addOnDay').onclick=()=>{const d=selectedDay;resetForm();$('date').value=d;showTab('home');$('formTitle').textContent=`新增紀錄 · ${d}`};
-  }else dd.innerHTML='<div class="ph"><h2>當日紀錄</h2></div><div class="no">撳月曆上面嘅日子睇嗰日嘅紀錄</div>';
+    $('addOnDay').onclick=()=>{const d=selectedDay;resetForm();$('date').value=d;addOnDayDate=d;updateFormText();showTab('home')};
+  }else dd.innerHTML=`<div class="ph"><h2>${t('day_hint_title')}</h2></div><div class="no">${t('day_hint')}</div>`;
 }
 $('cal').onclick=ev=>{
   const c=ev.target.closest('[data-day]');if(!c)return;
@@ -598,36 +743,36 @@ function renderChart(){
   const W=760,H=170,pl=24,pb=20,pt=12,pr=4,cw=(W-pl-pr)/WEEKS,ch=H-pt-pb;
   const done=vals.slice(0,-1);
   const avgN=done.length?done.reduce((a,b)=>a+b,0)/done.length:0;
-  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="每星期頻率圖表">`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('chart_aria')}">`;
   const step=Math.ceil(maxV/4);
   for(let g=0;g<=maxV;g+=step){const y=pt+ch-(g/maxV)*ch;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#efe8df"/><text x="${pl-5}" y="${y+3}" text-anchor="end">${g}</text>`}
   weeks.forEach((w,i)=>{
     const v=vals[i],h=(v/maxV)*ch,x=pl+i*cw+cw*.2,bw=cw*.6,y=pt+ch-h;
-    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${w.start===thisWeek?'#c98a4b':'#8b5a2b'}"><title>${w.start} 起:${v}</title></rect>`;
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${w.start===thisWeek?'#c98a4b':'#8b5a2b'}"><title>${t('week_tip',w.start,v)}</title></rect>`;
     if(v>0)s+=`<text x="${x+bw/2}" y="${y-3}" text-anchor="middle" style="fill:#2f241a;font-weight:600">${v}</text>`;
     s+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle">${w.start.slice(5).replace('-','/')}</text>`;
   });
   if(avgN){const y=pt+ch-(avgN/maxV)*ch;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#2e8b57" stroke-dasharray="4 3"/>`}
   s+='</svg>';
   $('chart').innerHTML=s;
-  $('chartInfo').innerHTML=`<span style="color:var(--ok)">- - -</span> 平均 ${avgN.toFixed(1)} ${mode==='times'?'次':'日'}/星期 · 淺色 = 今個星期`;
+  $('chartInfo').innerHTML=t('chart_info',avgN.toFixed(1),mode);
 }
 $('chartMode').onchange=renderChart;
 
 /* ---------- 形態統計 ---------- */
 function renderTypes(){
-  const r=$('typeRange').value,t=today();
-  const list=data.filter(e=>{if(!e.did)return false;if(r==='all')return true;const k=dayDiff(t,e.date);return k>=0&&k<+r});
+  const r=$('typeRange').value,td=today();
+  const list=data.filter(e=>{if(!e.did)return false;if(r==='all')return true;const k=dayDiff(td,e.date);return k>=0&&k<+r});
   const cnt=Array(8).fill(0);list.forEach(e=>cnt[typeNum(e)]++);
   const total=list.length,typed=total-cnt[0],maxC=Math.max(1,...cnt);
   $('typeStats').innerHTML=total?[1,2,3,4,5,6,7,0].map(n=>{
     const c=cnt[n],pct=Math.round(c/total*100);
-    return `<div class="trow"><span>${n?`${n} ${SHORT[n]}`:'未填'}</span><div class="tb"><div style="width:${c/maxC*100}%;background:${TYPE_COL[n]}"></div></div><span class="tn">${c} 次 · ${pct}%</span></div>`;
-  }).join(''):'<div class="no">呢段時間未有屙屎紀錄</div>';
+    return `<div class="trow"><span>${n?`${n} ${t('short')[n]}`:t('untyped')}</span><div class="tb"><div style="width:${c/maxC*100}%;background:${TYPE_COL[n]}"></div></div><span class="tn">${t('type_count',c,pct)}</span></div>`;
+  }).join(''):`<div class="no">${t('no_period')}</div>`;
   if(typed){
     const hard=cnt[1]+cnt[2],good=cnt[3]+cnt[4],soft=cnt[5]+cnt[6]+cnt[7],p=a=>Math.round(a/typed*100);
     $('typeSplit').innerHTML=`<div class="split"><div style="width:${p(hard)}%;background:#b5651d"></div><div style="width:${p(good)}%;background:#2e8b57"></div><div style="width:${p(soft)}%;background:#d9822b"></div></div>
-      <div class="splitL"><span>偏硬 ${p(hard)}%</span><span>正常 ${p(good)}%</span><span>偏稀 ${p(soft)}%</span></div>`;
+      <div class="splitL"><span>${t('hard')} ${p(hard)}%</span><span>${t('normal')} ${p(good)}%</span><span>${t('soft')} ${p(soft)}%</span></div>`;
   }else $('typeSplit').innerHTML='';
 }
 $('typeRange').onchange=renderTypes;
@@ -636,11 +781,11 @@ $('typeRange').onchange=renderTypes;
 function renderRecent(){
   const rows=[...data].sort(byDesc).slice(0,8);
   $('recent').innerHTML=rows.length?rows.map(e=>`<div class="mini">
-      <span class="d0">${esc(e.date.slice(5).replace('-','/'))} ${WD[toDate(e.date).getUTCDay()]}</span>
-      <span class="t">${e.did?'有屙':'<span class="no">冇屙</span>'} ${tag(e)} <span class="no">${esc(e.note||'')}</span></span>
-      ${hasPhoto(e)?`<img src="${e.photo}" alt="相片" data-act="photo" data-id="${e.id}">`:''}
-      <button class="x g" data-act="edit" data-id="${e.id}">修改</button></div>`).join('')
-    :'<div class="no">未有紀錄,用左邊表格新增第一條</div>';
+      <span class="d0">${esc(e.date.slice(5).replace('-','/'))} ${t('wd')[toDate(e.date).getUTCDay()]}</span>
+      <span class="t">${e.did?t('yes'):`<span class="no">${t('no')}</span>`} ${tag(e)} <span class="no">${esc(e.note||'')}</span></span>
+      ${hasPhoto(e)?`<img src="${e.photo}" alt="${t('photo_word')}" data-act="photo" data-id="${e.id}">`:''}
+      <button class="x g" data-act="edit" data-id="${e.id}">${t('edit')}</button></div>`).join('')
+    :`<div class="no">${t('recent_empty')}</div>`;
 }
 
 /* ---------- 紀錄表 ---------- */
@@ -648,13 +793,13 @@ function renderList(){
   const q=$('search').value.trim().toLowerCase();
   const rows=[...data].sort(byDesc).filter(e=>!q||e.date.includes(q)||(e.note||'').toLowerCase().includes(q)||(e.type||'').toLowerCase().includes(q));
   $('list').innerHTML=rows.map(e=>`<tr class="${e.did?'':'off'}">
-    <td>${esc(e.date.slice(2))} <span class="no">${WD[toDate(e.date).getUTCDay()]}</span></td>
-    <td>${e.did?'有屙':'冇屙'}</td>
+    <td>${esc(e.date.slice(2))} <span class="no">${t('wd')[toDate(e.date).getUTCDay()]}</span></td>
+    <td>${e.did?t('yes'):t('no')}</td>
     <td>${tag(e)}</td>
     <td class="note hideS" title="${esc(e.note||'')}">${esc(e.note||'')}</td>
-    <td>${hasPhoto(e)?`<img src="${e.photo}" loading="lazy" alt="相片" data-act="photo" data-id="${e.id}">`:''}</td>
-    <td class="act"><button class="x g" data-act="edit" data-id="${e.id}">修改</button><button class="x del" data-act="del" data-id="${e.id}">刪除</button></td>
-  </tr>`).join('')||`<tr><td colspan="6" class="no">${q?'搵唔到相符紀錄':'未有紀錄'}</td></tr>`;
+    <td>${hasPhoto(e)?`<img src="${e.photo}" loading="lazy" alt="${t('photo_word')}" data-act="photo" data-id="${e.id}">`:''}</td>
+    <td class="act"><button class="x g" data-act="edit" data-id="${e.id}">${t('edit')}</button><button class="x del" data-act="del" data-id="${e.id}">${t('del')}</button></td>
+  </tr>`).join('')||`<tr><td colspan="6" class="no">${q?t('no_match'):t('no_records')}</td></tr>`;
 }
 $('search').oninput=renderList;
 
@@ -662,16 +807,16 @@ $('search').oninput=renderList;
 const photoList=()=>data.filter(hasPhoto).sort(byDesc);
 function renderGallery(){
   const p=photoList();
-  $('galCount').textContent=`共 ${p.length} 張`;
-  if(!p.length){$('gallery').innerHTML='<div class="no">未有相片</div>';return}
+  $('galCount').textContent=t('gal_count',p.length);
+  if(!p.length){$('gallery').innerHTML=`<div class="no">${t('no_photos')}</div>`;return}
   const open=new Set([...document.querySelectorAll('#gallery details[open]')].map(d=>d.dataset.m));
   const first=!document.querySelector('#gallery details');
   const groups=[];
   p.forEach(e=>{const m=e.date.slice(0,7);let g=groups[groups.length-1];if(!g||g.m!==m)groups.push(g={m,items:[]});g.items.push(e)});
   $('gallery').innerHTML=groups.map((g,i)=>{
     const isOpen=first?i<2:open.has(g.m)||i===0;
-    return `<details data-m="${g.m}"${isOpen?' open':''}><summary><span>${+g.m.slice(0,4)} 年 ${+g.m.slice(5)} 月</span><em>${g.items.length} 張</em></summary>
-      <div class="gal">${g.items.map(e=>`<figure data-act="photo" data-id="${e.id}"><img src="${e.photo}" loading="lazy" alt="${esc(e.date)} 相片"><figcaption>${+e.date.slice(8)} 日${typeNum(e)?' · '+typeNum(e):''}</figcaption></figure>`).join('')}</div></details>`;
+    return `<details data-m="${g.m}"${isOpen?' open':''}><summary><span>${t('month_title',+g.m.slice(0,4),+g.m.slice(5))}</span><em>${t('n_photos',g.items.length)}</em></summary>
+      <div class="gal">${g.items.map(e=>`<figure data-act="photo" data-id="${e.id}"><img src="${e.photo}" loading="lazy" alt="${esc(t('photo_alt',e.date))}"><figcaption>${t('day_cap',+e.date.slice(8))}${typeNum(e)?' · '+typeNum(e):''}</figcaption></figure>`).join('')}</div></details>`;
   }).join('');
 }
 let lbList=[],lbIdx=0;
@@ -679,7 +824,7 @@ function openPhoto(id){lbList=photoList();lbIdx=lbList.findIndex(e=>e.id===id);i
 function showLb(){
   const e=lbList[lbIdx],tn=typeNum(e);
   $('lbImg').src=e.photo;
-  $('lbCap').innerHTML=`<b>${esc(e.date)} ${e.did?'有屙':'冇屙'}</b>${tn?' · '+esc(TYPES[tn-1]):''}${e.note?`<br>${esc(e.note)}`:''}<br><small>${lbIdx+1} / ${lbList.length}</small>`;
+  $('lbCap').innerHTML=`<b>${esc(e.date)} ${e.did?t('yes'):t('no')}</b>${tn?' · '+esc(typeLabel(tn)):''}${e.note?`<br>${esc(e.note)}`:''}<br><small>${lbIdx+1} / ${lbList.length}</small>`;
   $('lbPrev').style.visibility=lbIdx===0?'hidden':'visible';
   $('lbNext').style.visibility=lbIdx===lbList.length-1?'hidden':'visible';
 }
@@ -698,9 +843,9 @@ $('lb').addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changed
 
 /* ---------- 備份 ---------- */
 function renderStorage(){
-  if(!storageOK){$('storage').textContent=`${data.length} 條 · 未儲存`;return}
+  if(!storageOK){$('storage').textContent=t('storage_unsaved',data.length);return}
   const kb=Math.round((localStorage.getItem(KEY)||'').length*2/1024);
-  $('storage').textContent=`${data.length} 條 · 約 ${kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB'}`;
+  $('storage').textContent=t('storage_info',data.length,kb>1024?(kb/1024).toFixed(1)+' MB':kb+' KB');
 }
 $('export').onclick=()=>{
   const backup={app:'shit-diary',version:4,exportedAt:new Date().toISOString(),entries:data};
@@ -709,7 +854,7 @@ $('export').onclick=()=>{
   a.download='shit-diary-'+today()+'.json';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  toast('已匯出備份');
+  toast(t('exported'));
 };
 let importMode='merge';
 $('importMerge').onclick=()=>{importMode='merge';$('importFile').click()};
@@ -720,14 +865,14 @@ $('importFile').onchange=ev=>{
   const r=new FileReader();
   r.onload=async()=>{
     let parsed;
-    try{parsed=JSON.parse(r.result)}catch{return toast('檔案格式錯誤,唔係有效嘅 JSON')}
+    try{parsed=JSON.parse(r.result)}catch{return toast(t('bad_json'))}
     const list=Array.isArray(parsed)?parsed:parsed&&parsed.entries;
-    if(!Array.isArray(list))return toast('搵唔到紀錄資料');
+    if(!Array.isArray(list))return toast(t('no_entries'));
     const clean=list.filter(validEntry).map(e=>({id:Number(e.id),date:e.date,did:!!e.did,type:String(e.type||''),note:String(e.note||''),photo:String(e.photo||'')}));
     const skipped=list.length-clean.length,old=data;
     let added=clean.length;
     if(importMode==='replace'){
-      if(!await ask(`會清除現有 ${data.length} 條紀錄,改用備份入面 ${clean.length} 條,確定?`))return;
+      if(!await ask(t('confirm_replace',data.length,clean.length)))return;
       data=clean;
     }else{
       const ids=new Set(data.map(e=>e.id));
@@ -736,9 +881,9 @@ $('importFile').onchange=ev=>{
     }
     if(!persist()){data=old;return}
     resetForm();render();
-    toast(`匯入完成:${importMode==='replace'?'取代為':'新增'} ${added} 條`+(skipped?`,略過 ${skipped} 條`:''));
+    toast(t('import_done',importMode==='replace',added,skipped));
   };
-  r.onerror=()=>toast('讀唔到備份檔,請用 Safari / Chrome 開');
+  r.onerror=()=>toast(t('read_backup_fail'));
   r.readAsText(file);ev.target.value='';
 };
 
@@ -774,25 +919,16 @@ if(isWeb&&'serviceWorker' in navigator){
 if(isStandalone&&navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});
-window.addEventListener('appinstalled',()=>{deferredPrompt=null;$('installBtn').hidden=true;toast('已安裝到主畫面')});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;$('installBtn').hidden=true;toast(t('installed'))});
 if(!isStandalone)$('installBtn').hidden=false;
 
 function installHelp(){
   let h='';
-  if(!isWeb){
-    h=`<div class="note">而家係直接開緊個 HTML 檔案,手機唔可以咁樣安裝。請用網址開 (例如 GitHub Pages),再按以下步驟。</div>`;
-  }else if(inApp){
-    h=`<div class="note">你而家喺 App 內置瀏覽器 (例如 WhatsApp) 入面,唔可以安裝。</div>
-      <ol>${isIOS?'<li>撳右上角或者下面嘅選單</li><li>揀「用 Safari 開啟」</li>':'<li>撳右上角 ⋮</li><li>揀「用 Chrome 開啟」/「喺瀏覽器開啟」</li>'}<li>開咗之後再撳「安裝到主畫面」</li></ol>`;
-  }
-  if(isWeb&&!inApp){
-    if(isIOS) h+=`<ol><li>用 <b>Safari</b> 開呢個網址</li><li>撳下面嘅「分享」按鈕 (方格加向上箭咀)</li><li>向下捲,揀「<b>加入主畫面</b>」</li><li>撳右上角「加入」</li></ol>`;
-    else if(isAndroid) h+=`<ol><li>用 <b>Chrome</b> 開呢個網址</li><li>撳右上角 ⋮</li><li>揀「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」</li></ol>`;
-    else h+=`<ol><li>Chrome / Edge:撳網址列右邊嘅安裝圖示</li><li>或者喺選單揀「安裝 屎記」</li><li>手機上就用 Safari / Chrome 開同一個網址</li></ol>`;
-  }else if(!isWeb){
-    h+=`<ol><li>iPhone:Safari 分享 →「加入主畫面」</li><li>Android:Chrome ⋮ →「安裝應用程式」</li></ol>`;
-  }
-  h+=`<div class="note">注意:${isIOS?'iPhone 主畫面 App 同 Safari 嘅資料係分開存。如果之前喺 Safari 記錄過,請先喺 Safari「匯出」,再喺主畫面 App「匯入 (合併)」。':'安裝前已經喺瀏覽器記錄嘅資料通常會保留;想穩陣可以先「匯出」一次。'}</div>`;
+  if(!isWeb)h=`<div class="note">${t('ins_file')}</div>`;
+  else if(inApp)h=`<div class="note">${t('ins_inapp')}</div><ol>${isIOS?t('ins_inapp_ios'):t('ins_inapp_and')}${t('ins_inapp_then')}</ol>`;
+  if(isWeb&&!inApp)h+=`<ol>${isIOS?t('ins_ios'):isAndroid?t('ins_and'):t('ins_desk')}</ol>`;
+  else if(!isWeb)h+=`<ol>${t('ins_generic')}</ol>`;
+  h+=`<div class="note">${t(isIOS?'ins_note_ios':'ins_note')}</div>`;
   $('insBody').innerHTML=h;
   $('installDlg').classList.add('show');
 }
@@ -806,6 +942,14 @@ $('installBtn').onclick=async()=>{
 };
 $('insClose').onclick=()=>$('installDlg').classList.remove('show');
 $('installDlg').onclick=e=>{if(e.target.id==='installDlg')$('installDlg').classList.remove('show')};
+
+$('langBtn').onclick=()=>{
+  lang=lang==='zh'?'en':'zh';
+  try{localStorage.setItem(LANG_KEY,lang)}catch{}
+  applyLang();render();
+  if($('lb').classList.contains('show'))showLb();
+};
+applyLang();
 render();
 </script>
 </body>

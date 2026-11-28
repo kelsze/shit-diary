@@ -1,7 +1,7 @@
 {
-  "name": "屎記 Shit Diary",
+  "name": "Shit diary - 屎記",
   "short_name": "屎記",
-  "description": "記錄每日有冇屙屎、形態同相片",
+  "description": "Daily poop diary · 記錄每日有冇屙屎、形態同相片",
   "lang": "zh-HK",
   "id": "./",
   "start_url": "./",

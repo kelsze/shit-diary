@@ -1,4 +1,4 @@
-# 屎記 Shit Diary
+# Shit diary - 屎記
 
 純 HTML 單檔網站，記錄每日有冇屙屎。
 
