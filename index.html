@@ -46,7 +46,17 @@
   label{display:block;font-size:11px;color:var(--mute);margin:6px 0 2px}
   input,select,textarea,button{font:inherit;padding:5px 8px;border-radius:7px;border:1px solid #d8cfc4;width:100%;background:#fff;color:inherit}
   input[type=file]{padding:4px;font-size:12px}
-  .f2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .f2>div{min-width:0}
+  input,select{height:34px;min-width:0;max-width:100%;display:block}
+  input[type=file]{height:auto}
+  select{-webkit-appearance:none;appearance:none;padding:0 26px 0 8px;line-height:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2386786a'/%3E%3C/svg%3E") no-repeat right 9px center}
+  .ph select{height:26px;line-height:24px;padding:0 22px 0 8px;min-width:88px}
+  #chartMode{min-width:68px}
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;line-height:22px}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  input[type=date]::-webkit-calendar-picker-indicator{margin-left:0}
+  @media (max-width:340px){.f2{grid-template-columns:1fr}}
   button{background:var(--brand);color:#fff;border:0;cursor:pointer;font-weight:600}
   button:hover{filter:brightness(1.08)}
   button.g{background:#5b524a}
