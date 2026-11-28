@@ -1,0 +1,18 @@
+{
+  "name": "屎記 Shit Diary",
+  "short_name": "屎記",
+  "description": "記錄每日有冇屙屎、形態同相片",
+  "lang": "zh-HK",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3eee8",
+  "theme_color": "#8b5a2b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
